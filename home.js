@@ -7,6 +7,7 @@
   const marketPage = document.getElementById("marketPage");
   const serviceTitle = document.getElementById("servicePageTitle");
   const serviceMessage = document.getElementById("servicePageMessage");
+  const serviceDetails = document.getElementById("servicePageDetails");
 
   function goHome() {
     homePage.hidden = false;
@@ -30,11 +31,23 @@
     const pages = {
       insurance: {
         title: "أسعار التأمين",
-        message: "هنا حتلقى أسعار التأمين ومعلوماته بطريقة واضحة وسهلة. نعمل حالياً على تجهيز البيانات ونشرها."
+        message: "تابع أسعار التأمين ومعلومات التغطية قبل ما تتحرك. يجري تجهيز بيانات الأسعار ونشر التحديثات هنا.",
+        heading: "قبل ما تختار التأمين",
+        points: [
+          "اتأكد إن وثيقة التأمين سارية قبل قيادة المركبة.",
+          "اسأل عن نوع التغطية وحدودها والاستثناءات؛ كلمة شامل ما معناها إن كل حالة مغطاة.",
+          "احتفظ ببيانات الوثيقة وجهة التأمين للرجوع ليها عند الحاجة."
+        ]
       },
       licensing: {
         title: "أسعار الترخيص",
-        message: "هنا حتلقى أسعار الترخيص وخطواته بصورة بسيطة. نعمل حالياً على تجهيز البيانات ونشرها."
+        message: "تابع رسوم الترخيص والتجديد ومعلومات الإجراءات. يجري تجهيز بيانات الأسعار ونشر التحديثات هنا.",
+        heading: "قبل ما تستخدم عربيتك",
+        points: [
+          "راجع تاريخ انتهاء الترخيص وجدده قبل انتهاء صلاحيته.",
+          "اتأكد من تطابق بيانات المركبة مع مستنداتها.",
+          "راجع الرسوم السارية قبل بداية الإجراء."
+        ]
       }
     };
     const page = pages[kind];
@@ -46,6 +59,18 @@
     servicePage.hidden = false;
     serviceTitle.textContent = page.title;
     serviceMessage.textContent = page.message;
+    serviceDetails.innerHTML =
+      '<section class="service-detail-panel">' +
+        '<h2>' + page.heading + '</h2>' +
+        '<ul>' + page.points.map(point => '<li>' + point + '</li>').join('') + '</ul>' +
+      '</section>' +
+      '<section class="service-warning-panel" role="note">' +
+        '<strong>تنبيه مهم للسائقين</strong>' +
+        '<p>لو حصل حادث، تأمين الطرف التاني ما بضمن تلقائياً تغطية كل الأضرار. عدم وجود رخصة قيادة سارية أو ترخيص ساري ممكن يأثر على التغطية أو المطالبة، حسب شروط الوثيقة والقواعد المعمول بها.</p>' +
+        '<p><strong>وما تدي القاصر مفتاح العربية، حتى لو المشوار قريب.</strong></p>' +
+      '</section>' +
+      '<p class="service-disclaimer">المعلومات دي للتوعية العامة، والتغطية والإجراءات النهائية بتتحدد حسب وثيقة التأمين والجهة المختصة.</p>';
+    serviceDetails.hidden = false;
     document.body.classList.remove("market-active");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
