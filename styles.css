@@ -107,6 +107,26 @@ body:not(.market-active) .login-btn{background:#171717;color:#fff;padding:11px 2
 .service-info-card img{display:block;margin:0 auto 17px;border-radius:17px}
 .service-info-card h1{font-size:27px;margin:8px 0 12px}
 .service-info-card p{font-size:16px;line-height:2;color:#666;margin:0 auto 22px;max-width:490px}
+.home-safety-notice{margin:0 0 17px;padding:18px 19px;border:1px solid #e6d28b;border-radius:21px;background:linear-gradient(135deg,#fffdf5,#f8f1d9);box-shadow:0 5px 18px rgba(90,70,10,.07);color:#242116}
+.home-safety-heading{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.home-safety-icon{width:45px;height:45px;flex:none;display:grid;place-items:center;border-radius:14px;background:#f1e4b8;font-size:24px}
+.home-safety-heading .home-eyebrow{margin:0 0 2px;color:#87690d;font-size:11px}
+.home-safety-heading h2{margin:0;font-size:19px;font-weight:950;line-height:1.4}
+.home-safety-notice>p{margin:8px 0;color:#514a35;font-size:13px;line-height:1.9}
+.home-safety-reminder{padding:9px 11px;border-radius:11px;background:#fff8e3;color:#4a3b13!important}
+.home-safety-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.home-safety-actions button{min-height:40px;padding:8px 15px;border:0;border-radius:11px;background:#171717;color:#fff;font:inherit;font-size:13px;font-weight:850;cursor:pointer}
+.home-safety-actions button+button{background:#e8c64e;color:#211d10}
+.service-page-details{display:grid;gap:13px;margin:0 auto 22px;max-width:540px;text-align:right}
+.service-detail-panel,.service-warning-panel{padding:17px 18px;border:1px solid #e8e4d9;border-radius:17px;background:#fbfaf6;text-align:right}
+.service-detail-panel h2{margin:0 0 10px;font-size:18px}
+.service-detail-panel ul{margin:0;padding:0 20px 0 0;color:#555;font-size:14px;line-height:1.9}
+.service-detail-panel li{padding:3px 0}
+.service-warning-panel{border-color:#e6d28b;background:#fff9e8;color:#514522}
+.service-warning-panel>strong{display:block;margin-bottom:6px;font-size:16px;color:#5f4a0b}
+.service-warning-panel p{margin:7px 0 0;font-size:13px;line-height:1.9}
+.service-disclaimer{font-size:11px!important;line-height:1.8!important;color:#8a867b!important;margin:0 auto 18px!important}
+
 .back-home-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:0 0 14px;padding:9px 16px;border:1px solid #dedbd2;border-radius:12px;background:#fff;color:#171717;font:inherit;font-weight:800;cursor:pointer}
 .back-home-btn:hover{background:#f8f6ed;border-color:#d7bd61}
 .market-back-btn{grid-column:1/-1;justify-self:start}
