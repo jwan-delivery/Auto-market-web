@@ -1,9 +1,10 @@
-const CACHE_NAME = "almalhalab-app-shell-v1";
+const CACHE_NAME = "almalhalab-app-shell-v2";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/styles.css",
   "/app.js",
+  "/home.js",
   "/supabase-config.js",
   "/pwa.js",
   "/manifest.webmanifest",
