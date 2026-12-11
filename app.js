@@ -8,7 +8,9 @@
   const ready = Boolean(cfg.url && cfg.anonKey && window.supabase);
   const ADMIN_ROUTE = /^\/admin\/?$/.test(window.location.pathname);
   const adminMode = () => ADMIN_ROUTE && STATE.isAdmin;
-  const db = ready ? window.supabase.createClient(cfg.url, cfg.anonKey) : null;
+  const db = ready ? window.supabase.createClient(cfg.url, cfg.anonKey, {
+    auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+  }) : null;
 
   const CATEGORY_LABELS = {
     cars: "سيارات",
@@ -24,7 +26,8 @@
     isAdmin: false,
     editing: null,
     filterResults: null,
-    loading: false
+    loading: false,
+    deepLinkOpened: false
   };
 
   const escapeHtml = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
@@ -188,6 +191,7 @@
     await loadProfile();
     updateAuthUi();
     await refreshListings();
+    openRequestedAdminListing();
   }
 
   function showAuth() {
@@ -199,6 +203,39 @@
     $("authSubmit").textContent = "دخول";
 
     $("authHint").textContent = "الدخول مخصص لمدير الملهلب عبر هذا المسار فقط.";
+  }
+
+  function updateOwnerNetPreview() {
+    const form = $("listingForm");
+    const output = $("ownerNetPreview");
+    if (!form || !output) return;
+    const finalRaw = String(form.elements.final_price.value || "").trim();
+    const commissionRaw = String(form.elements.commission.value || "").trim();
+    if (!finalRaw) {
+      output.textContent = "لم يُحدد السعر النهائي بعد";
+      return;
+    }
+    const finalPrice = Number(finalRaw);
+    const commission = commissionRaw ? Number(commissionRaw) : 0;
+    if (!Number.isFinite(finalPrice) || finalPrice < 0 || !Number.isFinite(commission) || commission < 0) {
+      output.textContent = "راجع المبالغ المدخلة";
+      return;
+    }
+    if (commission > finalPrice) {
+      output.textContent = "العمولة أكبر من السعر النهائي";
+      return;
+    }
+    output.textContent = (finalPrice - commission).toLocaleString("ar-SD") + " جنيه";
+  }
+
+  function openRequestedAdminListing() {
+    if (!adminMode() || STATE.deepLinkOpened) return;
+    const listingId = new URLSearchParams(window.location.search).get("listing");
+    if (!listingId) return;
+    const item = STATE.listings.find(row => String(row.id) === String(listingId));
+    STATE.deepLinkOpened = true;
+    if (item) showListingDialog(item);
+    else toast("ما لقينا العرض المطلوب في لوحة الإدارة.");
   }
 
   function showListingDialog(item) {
@@ -217,15 +254,19 @@
       fields.forEach(name => { if (form.elements[name]) form.elements[name].value = item[name] == null ? "" : item[name]; });
       const imgs = Array.isArray(item.image_urls) ? item.image_urls : [];
       $("imagePreview").innerHTML = imgs.map(url => '<img src="' + escapeHtml(safeUrl(url)) + '" alt="صورة حالية">').join("");
-      db.from("listing_contacts").select("owner_phone,additional_phones,internal_notes").eq("listing_id",item.id).maybeSingle()
+      db.from("listing_contacts").select("owner_phone,additional_phones,internal_notes,final_price,commission").eq("listing_id",item.id).maybeSingle()
         .then(({data,error}) => {
           if (!error && data && STATE.editing && STATE.editing.id === item.id) {
             form.elements.owner_phone.value = data.owner_phone || "";
             form.elements.additional_phones.value = Array.isArray(data.additional_phones) ? data.additional_phones.join(", ") : "";
             form.elements.internal_notes.value = data.internal_notes || "";
+            form.elements.final_price.value = data.final_price == null ? "" : data.final_price;
+            form.elements.commission.value = data.commission == null ? "" : data.commission;
+            updateOwnerNetPreview();
           }
         });
     }
+    updateOwnerNetPreview();
     $("listingDialog").showModal();
   }
 
@@ -253,6 +294,11 @@
     const data = new FormData(form);
     const values = Object.fromEntries(data.entries());
     if (!values.description || !values.owner_phone) return toast("أدخل نص العرض ورقم المالك.");
+    const finalPrice = String(values.final_price || "").trim() === "" ? null : Number(values.final_price);
+    const commission = String(values.commission || "").trim() === "" ? null : Number(values.commission);
+    if (finalPrice !== null && (!Number.isFinite(finalPrice) || finalPrice < 0)) return toast("أدخل السعر النهائي بصورة صحيحة.");
+    if (commission !== null && (!Number.isFinite(commission) || commission < 0)) return toast("أدخل العمولة بصورة صحيحة.");
+    if (commission !== null && (finalPrice === null || commission > finalPrice)) return toast("العمولة لازم تكون أقل من أو تساوي السعر النهائي.");
     const existing = STATE.editing;
     const listingNumber = existing ? existing.listing_number : "MLH-" + Date.now().toString().slice(-9);
     const oldImages = existing && Array.isArray(existing.image_urls) ? existing.image_urls : [];
@@ -293,6 +339,8 @@
         owner_phone:String(values.owner_phone).trim(),
         additional_phones:String(values.additional_phones || "").split(",").map(value => value.trim()).filter(Boolean).slice(0,5),
         internal_notes:values.internal_notes || null,
+        final_price:finalPrice,
+        commission:commission,
         updated_at:new Date().toISOString()
       },{onConflict:"listing_id"});
       if (contact.error) throw contact.error;
@@ -432,6 +480,16 @@
   $("smartSearchReset").addEventListener("click",()=>{$("smartSearchInput").value="";$("smartSearchMessage").textContent="";STATE.filterResults=null;render();});
     $("newListingBtn").addEventListener("click",() => showListingDialog(null));
   $("listingForm").addEventListener("submit",saveListing);
+  $("listingForm").elements.final_price.addEventListener("input",updateOwnerNetPreview);
+  $("listingForm").elements.commission.addEventListener("input",updateOwnerNetPreview);
+  $("adminLogoutBtn").addEventListener("click",async () => {
+    if (!db) return;
+    const {error} = await db.auth.signOut();
+    if (error) return toast("تعذر تسجيل الخروج: " + error.message);
+    STATE.deepLinkOpened = false;
+    toast("تم تسجيل الخروج من إدارة الملهلب.");
+    showAuth();
+  });
   $("closeListingDialog").addEventListener("click",() => $("listingDialog").close());
   $("cancelListing").addEventListener("click",() => $("listingDialog").close());
   $("closeAuthDialog").addEventListener("click",() => $("authDialog").close());
@@ -480,9 +538,11 @@
       case "contact": if (adminMode()) await showContact(item); else toast("بيانات المالك متاحة لإدارة الملهلب فقط."); break;
       case "choose":
       case "buy": {
-        const title = [item.model,item.year].filter(Boolean).join(" ") || categoryName(item.category);
-        const details = "";
-        const message = "السلام عليكم، داير أستفسر عن العرض: " + title + (details ? "، " + details : "") + "، رقم العرض " + item.listing_number + ".";
+        const title = String(item.description || ([item.model,item.year].filter(Boolean).join(" ") || categoryName(item.category))).trim().slice(0,90);
+        const adminUrl = new URL("/admin", window.location.origin);
+        adminUrl.searchParams.set("listing", item.id);
+        const message = "السلام عليكم، داير أستفسر عن العرض: " + title +
+          "، رقم العرض " + item.listing_number + ".\nرابط مراجعة العرض في لوحة إدارة الملهلب: " + adminUrl.href;
         window.open("https://wa.me/249964499266?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
         break;
       }
