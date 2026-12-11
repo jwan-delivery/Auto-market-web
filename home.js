@@ -96,7 +96,7 @@
       ? ["موتر", "ركشة", "تكتك", "ملاكي", "أمجاد", "تاكسي", "دفار", "حافلة", "أخرى"]
       : ["موتر", "ركشة", "تكتك", "ملاكي", "أمجاد", "تاكسي", "دفار", "حافلة", "أخرى"];
     const statuses = isInsurance
-      ? [["جديد", "تأمين جديد"], ["تجديد", "تجديد تأمين"]]
+      ? [["جديد", "تأمين جديد"], ["تمديد", "تمديد تأمين"]]
       : [["وارد", "ترخيص وارد"], ["تجديد", "تجديد ترخيص"]];
     return '<section class="service-detail-panel service-request-panel">' +
       '<button type="button" class="primary service-request-toggle" aria-expanded="false" aria-controls="serviceRequestForm">' +
