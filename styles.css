@@ -323,3 +323,10 @@ body.service-active .service-info-page{display:block!important}
 .service-request-panel form select{width:100%;min-height:47px;padding:10px 13px;border:1px solid #dedbd2;border-radius:12px;background:#fff;color:#222;font:inherit;text-align:right}
 .service-request-panel form button{width:100%;min-height:47px;margin-top:5px;border:0;border-radius:12px;font:inherit;font-weight:850;cursor:pointer}
 .service-request-panel>p{font-size:13px;line-height:1.8;color:#666;margin:0}
+
+
+/* Service request button and collapsed WhatsApp form */
+.service-request-toggle{width:100%;min-height:49px;padding:11px 15px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:900;text-align:center;cursor:pointer}
+.service-request-panel form[hidden]{display:none!important}
+.service-request-panel form:not([hidden]){display:grid}
+.service-request-panel form select{background:var(--solid);color:var(--text);border-color:var(--line)}
