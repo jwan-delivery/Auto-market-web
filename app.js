@@ -174,7 +174,7 @@
   }
 
   function updateAuthUi() {
-    $("loginBtn").textContent = STATE.currentUser ? "خروج" : "دخول";
+    $("loginBtn").textContent = STATE.currentUser ? "خروج" : "إدارة";
     $("adminPanel").hidden = !STATE.isAdmin;
     if (STATE.isAdmin) status("دخلت لوحة الإدارة. العروض الجديدة تُحفظ كمسودات ولا تُنشر إلا بعد مراجعتك.");
   }
@@ -429,6 +429,19 @@
       button.textContent = "بحث ذكي ✦";
     }
   }
+
+  function setMenuOpen(open) {
+    document.body.classList.toggle("menu-open", Boolean(open));
+    $("menuToggle").setAttribute("aria-expanded", open ? "true" : "false");
+    $("menuToggle").setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
+  }
+  $("menuToggle").addEventListener("click",() => setMenuOpen(!document.body.classList.contains("menu-open")));
+  $("closeMenu").addEventListener("click",() => setMenuOpen(false));
+  $("menuBackdrop").addEventListener("click",() => setMenuOpen(false));
+  document.addEventListener("keydown",event => { if (event.key === "Escape") setMenuOpen(false); });
+  $("sidePanel").querySelectorAll("button").forEach(button => button.addEventListener("click",event => {
+    if (event.target.closest("button") && event.target.id !== "closeMenu") setMenuOpen(false);
+  }));
 
   $("search").addEventListener("input",() => { STATE.filterResults = null; render(); });
   $("filters").addEventListener("submit",event => { event.preventDefault(); STATE.filterResults = null; render(); });
