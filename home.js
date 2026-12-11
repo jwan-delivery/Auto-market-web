@@ -133,10 +133,13 @@
       ? '<section class="service-warning-panel"><strong>⚠️ تنبيه قبل زيادة الأسعار</strong><p>' + page.warning + '</p></section>'
       : "";
     const contact = kind === "insurance"
-      ? '<section class="service-detail-panel"><h2>خدمات التأمين مع الملهلب</h2><ul>' +
-        '<li>مساعدتك في إجراءات التأمين الجديد وتجديد التأمين.</li>' +
-        '<li>متابعة طلبك وإرشادك للمطلوب قبل إكمال الإجراء.</li>' +
-        '<li>استفسر عن تكلفة التأمين والإجراءات المناسبة لمركبتك قبل ما تتحرك.</li>' +
+      ? '<section class="service-detail-panel"><h2>مزايا التأمين مع الملهلب</h2><ul>' +
+        '<li>ما ضروري تجينا المكتب؛ أرسل لينا صورة شهادة البحث (الإستيكر) عبر واتساب ونبدأ نتابع ليك الإجراءات.</li>' +
+        '<li>حتى لو شهادة البحث ضاعت، أرسل لينا الصورة المتوفرة عندك ونفيدك بالإجراء المناسب.</li>' +
+        '<li>بعد إكمال التأمين بنرسل ليك الوثيقة PDF أو صورة واضحة، مختومة وموثقة.</li>' +
+        '<li>تقدر تطبع وثيقة التأمين ملونة عند الحاجة من المرور.</li>' +
+        '<li>ممكن نساعدك في التأمين حتى قبل اكتمال ترخيص المركبة، حسب حالتها.</li>' +
+        '<li>التأمين ساري في جميع ولايات السودان.</li>' +
         '</ul><div class="home-safety-actions">' +
         '<a class="contact-link primary" href="https://wa.me/' + WHATSAPP + '" target="_blank" rel="noopener noreferrer">واتساب الملهلب 0964499266</a>' +
         '<a class="contact-link" href="https://chat.whatsapp.com/Jn6tIFizfHKKDwKx1Nxlpf" target="_blank" rel="noopener noreferrer">انضم لقروب الملهلب</a>' +
