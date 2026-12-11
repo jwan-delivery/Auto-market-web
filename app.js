@@ -453,7 +453,7 @@
     $("authSubmit").disabled = true;
     try {
       const result = signup
-        ? await db.auth.signUp({email,password,options:{data:{display_name:email.split("@")[0]}}})
+        ? await db.auth.signUp({email,password,options:{data:{display_name:email.split("@")[0]},emailRedirectTo:window.location.origin}})
         : await db.auth.signInWithPassword({email,password});
       if (result.error) throw result.error;
       if (signup && !result.data.session) {
