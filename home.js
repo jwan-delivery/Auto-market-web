@@ -9,16 +9,20 @@
   const pricePages = {
     insurance: {
       title: "أسعار التأمين",
-      message: "أسعار التأمين الإجباري المسجلة لدينا. تأكد من الجهة المختصة قبل السداد.",
-      heading: "التأمين الإجباري",
+      message: "قارن السعر السابق بالسعر الحالي، وخليك عارف إن الأسعار الجديدة متوقع تزيد مع بداية الشهر الجديد.",
+      heading: "التأمين الإجباري — الأسعار بالجنيه السوداني",
       rows: [
         ["موتر", "77,908", "25,000"],
         ["ملاكي", "142,835", "45,000"],
-        ["ركشة / تكتك", "84,953", "37,000 – 38,000"],
+        ["ركشة", "84,953", "37,000"],
+        ["تكتك", "84,953", "38,000"],
         ["أمجاد", "115,155", "50,000"],
-        ["تاكسي", "142,835", "40,000"]
+        ["تاكسي", "142,835", "40,000"],
+        ["دفار", "177,687", "170,000"],
+        ["حافلة 11 راكب / كريز 14 راكب", "193,941", "80,000"]
       ],
-      note: "الأسعار بالجنيه السوداني. السعر السابق معروض للمقارنة فقط."
+      warning: "تنبيه مهم: أسعار التأمين قابلة للزيادة مع بداية الشهر الجديد. لو ناوي تأمّن، ما تأجل إجراءاتك لآخر لحظة — أنجزها بالسعر الحالي قبل أي زيادة معلنة.",
+      note: "الأسعار الحالية والسابقة بالجنيه السوداني، وهي للمعلومية والمقارنة. السعر النهائي يُؤكَّد عند إتمام الإجراء لدى الجهة المختصة."
     },
     licensing: {
       title: "أسعار الترخيص",
@@ -58,13 +62,21 @@
     document.body.classList.add("market-active","service-active");
     serviceTitle.textContent = page.title;
     serviceMessage.textContent = page.message;
+    const warning = page.warning
+      ? '<section class="service-warning-panel"><strong>⚠️ تنبيه قبل زيادة الأسعار</strong><p>' + page.warning + '</p></section>'
+      : '';
+    const contact = kind === "insurance"
+      ? '<section class="service-detail-panel"><h2>الملهلب معاك لحدي ما تكمّل</h2><ul><li>استخراج وتجديد التأمين ومساعدتك في الإجراءات.</li><li>خدمة التأمين عن بُعد عبر واتساب.</li><li>أسعارنا فرقة، لأننا عارفين الوضع والظروف — ربنا يصلح حال البلاد والعباد.</li><li>اسألنا عن السعر والإجراء المناسب لمركبتك قبل ما تتحرك.</li></ul><div class="home-safety-actions"><a class="contact-link primary" href="https://wa.me/24964499266" target="_blank" rel="noopener noreferrer">واتساب الملهلب 0964499266</a><a class="contact-link" href="https://chat.whatsapp.com/Jn6tIFizfHKKDwKx1Nxlpf" target="_blank" rel="noopener noreferrer">انضم لقروب الملهلب</a></div></section>'
+      : '';
     serviceDetails.innerHTML =
+      warning +
       '<section class="service-detail-panel"><h2>' + page.heading + '</h2><div class="price-list">' +
       page.rows.map(row =>
         '<div class="price-row"><strong>' + row[0] + '</strong><span class="price-current">' + row[1] + ' <small>جنيه</small></span>' +
-        (row[2] ? '<span class="price-old">السابق: ' + row[2] + '</span>' : '') + '</div>'
+        (row[2] ? '<span class="price-old">السعر السابق: ' + row[2] + ' جنيه</span>' : '') + '</div>'
       ).join("") +
-      '</div></section><p class="service-disclaimer">' + page.note + '</p>' +
+      '</div></section>' + contact +
+      '<p class="service-disclaimer">' + page.note + '</p>' +
       '<button type="button" class="primary" data-show-offers>العودة للعروض</button>';
     serviceDetails.hidden = false;
     activateMenu(kind);
