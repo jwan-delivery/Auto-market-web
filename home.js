@@ -21,7 +21,7 @@
         ["دفار", "177,687", "170,000"],
         ["حافلة 11 راكب / كريز 14 راكب", "193,941", "80,000"]
       ],
-      warning: "تنبيه مهم: أسعار التأمين قابلة للزيادة مع بداية الشهر الجديد. لو ناوي تأمّن، ما تأجل إجراءاتك لآخر لحظة — أنجزها بالسعر الحالي قبل أي زيادة معلنة.",
+      warning: "تنبيه مهم: أسعار التأمين قابلة للزيادة مع بداية الشهر الجديد. لو ناوي تأمّن، ما تأجل إجراءاتك لآخر لحظة — الما لحق قبل بداية الشهر الجديد، ممكن يدفع الفرق من جيبه! أنجز إجراءاتك بدري.",
       note: "الأسعار الحالية والسابقة بالجنيه السوداني، وهي للمعلومية والمقارنة. السعر النهائي يُؤكَّد عند إتمام الإجراء لدى الجهة المختصة."
     },
     licensing: {
@@ -66,7 +66,7 @@
       ? '<section class="service-warning-panel"><strong>⚠️ تنبيه قبل زيادة الأسعار</strong><p>' + page.warning + '</p></section>'
       : '';
     const contact = kind === "insurance"
-      ? '<section class="service-detail-panel"><h2>الملهلب معاك لحدي ما تكمّل</h2><ul><li>استخراج وتجديد التأمين ومساعدتك في الإجراءات.</li><li>خدمة التأمين عن بُعد عبر واتساب.</li><li>أسعارنا فرقة، لأننا عارفين الوضع والظروف — ربنا يصلح حال البلاد والعباد.</li><li>اسألنا عن السعر والإجراء المناسب لمركبتك قبل ما تتحرك.</li></ul><div class="home-safety-actions"><a class="contact-link primary" href="https://wa.me/24964499266" target="_blank" rel="noopener noreferrer">واتساب الملهلب 0964499266</a><a class="contact-link" href="https://chat.whatsapp.com/Jn6tIFizfHKKDwKx1Nxlpf" target="_blank" rel="noopener noreferrer">انضم لقروب الملهلب</a></div></section>'
+      ? '<section class="service-detail-panel"><h2>الملهلب معاك لحدي ما تكمّل</h2><ul><li>استخراج وتجديد التأمين ومساعدتك في الإجراءات.</li><li>خدمة التأمين عن بُعد عبر واتساب.</li><li>أرخص الأسعار في السوق، وأسعارنا فرقة لأننا عارفين الوضع والظروف — ربنا يصلح حال البلاد والعباد.</li><li>اسألنا عن السعر والإجراء المناسب لمركبتك قبل ما تتحرك.</li></ul><div class="home-safety-actions"><a class="contact-link primary" href="https://wa.me/24964499266" target="_blank" rel="noopener noreferrer">واتساب الملهلب 0964499266</a><a class="contact-link" href="https://chat.whatsapp.com/Jn6tIFizfHKKDwKx1Nxlpf" target="_blank" rel="noopener noreferrer">انضم لقروب الملهلب</a></div></section>'
       : '';
     serviceDetails.innerHTML =
       warning +
