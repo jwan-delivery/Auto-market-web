@@ -345,3 +345,80 @@ body.market-active.service-active #marketPage .feed{
 body.market-active.service-active #serviceInfoPage[hidden]{
   display:none!important;
 }
+
+
+/* Almalhalab motion system: gentle navigation, scroll reveals and tactile feedback. */
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{overscroll-behavior-y:contain}
+button,a,[role="button"],input,select,textarea,.listing-card,.service-detail-panel{
+  transition:transform .18s ease,box-shadow .2s ease,border-color .2s ease,background-color .2s ease,color .2s ease,opacity .2s ease;
+}
+button:not(:disabled):active,a[href]:active,[role="button"]:active{
+  transform:scale(.975);
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+@keyframes malhalab-enter{
+  from{opacity:0;transform:translateY(16px) scale(.99)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes malhalab-soft-in{
+  from{opacity:0}
+  to{opacity:1}
+}
+body.market-active #marketPage .feed-title{
+  animation:malhalab-enter .48s cubic-bezier(.2,.75,.25,1) both;
+}
+body.market-active.service-active #serviceInfoPage{
+  animation:malhalab-enter .42s cubic-bezier(.2,.75,.25,1) both;
+}
+body.menu-open #marketPage .side-panel{
+  transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility 0s;
+}
+body.menu-open .drawer-nav-item{
+  animation:malhalab-enter .34s ease both;
+}
+body.menu-open .drawer-nav-item:nth-child(1){animation-delay:.035s}
+body.menu-open .drawer-nav-item:nth-child(2){animation-delay:.075s}
+body.menu-open .drawer-nav-item:nth-child(3){animation-delay:.115s}
+.motion-ready{
+  opacity:0;
+  transform:translateY(15px);
+  transition:opacity .48s ease,transform .48s cubic-bezier(.2,.75,.25,1);
+}
+.motion-ready.motion-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+#listings .listing-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 34px rgba(0,0,0,.09);
+}
+.drawer-nav-item:hover,.service-request-toggle:hover,.primary:hover{
+  filter:brightness(1.035);
+  box-shadow:0 7px 18px rgba(0,0,0,.09);
+}
+.price-row:hover,.service-detail-panel:hover{
+  border-color:color-mix(in srgb,var(--accent) 55%,var(--line));
+}
+.service-request-panel form:not([hidden]){
+  animation:malhalab-enter .28s ease both;
+}
+#marketPage .side-panel{will-change:transform}
+.menu-backdrop{backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+@media(hover:hover) and (pointer:fine){
+  .drawer-nav-item:hover{transform:translateX(-3px)}
+  .market-footer a:hover{transform:translateY(-1px)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+  .motion-ready{opacity:1;transform:none}
+}
