@@ -61,12 +61,7 @@
     return digits;
   }
 
-  function currentFilters() {
-    return {
-      category: $("filterCategory").value || "",
-      state: $("filterState").value || ""
-    };
-  }
+  function currentFilters() { return {}; }
 
   function publicListings() {
     return STATE.listings.filter(item => item.status === "published" || item.status === "sold");
@@ -90,17 +85,7 @@
     if (options.includes(previous)) select.value = previous;
   }
 
-  function updateFilters() {
-    const items = publicListings();
-    const categories = [...new Set(items.map(item => item.category))];
-    const states = [...new Set(items.map(item => item.state || item.city).filter(Boolean))];
-    const categorySelect = $("filterCategory");
-    const previousCategory = categorySelect.value;
-    categorySelect.innerHTML = '<option value="">كل الأنواع</option>' + categories
-      .map(value => '<option value="' + escapeHtml(value) + '">' + escapeHtml(categoryName(value)) + '</option>').join("");
-    if (categories.includes(previousCategory)) categorySelect.value = previousCategory;
-    fillSelect("filterState", states, "كل المناطق");
-  }
+  function updateFilters() { }
 
   function statusLabel(value) {
     return ({draft:"مسودة",published:"منشور",hidden:"مخفي",sold:"تم البيع"})[value] || value;
@@ -111,21 +96,11 @@
     $("count").textContent = list.length + " عرض";
     $("empty").hidden = list.length !== 0;
     $("listings").innerHTML = list.map(item => {
-      const title = [item.model, item.year].filter(Boolean).join(" ");
       const images = Array.isArray(item.image_urls) ? item.image_urls.map(safeUrl).filter(Boolean) : [];
       const gallery = images.length
-        ? '<div class="listing-gallery">' + images.map((url,i) => '<img src="' + escapeHtml(url) + '" loading="lazy" alt="' + escapeHtml(title || categoryName(item.category)) + ' - صورة ' + (i+1) + '">').join("") + '</div>'
-        : '<div class="listing-placeholder">📦</div>';
-      const place = [item.city,item.state].filter(Boolean).join("، ");
-      const meta = [
-        item.vehicle_type && "النوع: " + item.vehicle_type,
-        item.condition && "الحالة: " + item.condition,
-        item.document_type && "المستند: " + item.document_type,
-        item.license_state && "الترخيص: " + item.license_state,
-        item.color && "اللون: " + item.color,
-        item.transmission && "القير: " + item.transmission,
-        item.fuel && "الوقود: " + item.fuel
-      ].filter(Boolean);
+        ? '<div class="listing-gallery">' + images.map((url,i) => '<img src="' + escapeHtml(url) + '" loading="lazy" alt="صورة العرض ' + (i+1) + '">').join("") + '</div>'
+        : "";
+      const displayText = String(item.description || "").trim() || [item.model,item.year].filter(Boolean).join(" ");
       const adminActions = adminMode()
         ? '<div class="listing-admin-actions"><span class="listing-status status-' + escapeHtml(item.status) + '">' + escapeHtml(statusLabel(item.status)) + '</span>' +
           '<button type="button" data-action="edit" data-id="' + escapeHtml(item.id) + '">تعديل</button>' +
@@ -135,18 +110,33 @@
           '<button type="button" data-action="hide" data-id="' + escapeHtml(item.id) + '">إخفاء</button>') +
           '<button type="button" data-action="delete" data-id="' + escapeHtml(item.id) + '">حذف</button></div>' : "";
       const publicActions = item.status === "published"
-        ? '<div class="listing-actions"><button class="primary" type="button" data-action="choose" data-id="' + escapeHtml(item.id) + '">اختر</button><button class="quiet-btn" type="button" data-action="buy" data-id="' + escapeHtml(item.id) + '">شراء</button></div>'
-        : '<div class="listing-actions"><span class="muted-note">هذا العرض ' + escapeHtml(statusLabel(item.status)) + '</span></div>';
-      return '<article class="listing-card" id="listing-' + escapeHtml(item.id) + '">' +
-        '<div class="listing-card-top"><span class="listing-category">' + escapeHtml(categoryName(item.category)) + '</span><small>رقم العرض: ' + escapeHtml(item.listing_number) + '</small></div>' +
-        gallery +
-        '<div class="listing-card-body"><h3>' + escapeHtml(title || item.vehicle_type || categoryName(item.category)) + '</h3>' +
-        (place ? '<p class="listing-place">📍 ' + escapeHtml(place) + '</p>' : '') +
-        (meta.length ? '<div class="listing-meta">' + meta.map(value => '<span>' + escapeHtml(value) + '</span>').join("") + '</div>' : '') +
-        '<p class="listing-description">' + escapeHtml(item.description || "") + '</p>' +
-        (safeUrl(item.video_url) ? '<a class="video-link" href="' + escapeHtml(safeUrl(item.video_url)) + '" target="_blank" rel="noopener">▶ مشاهدة فيديو العرض</a>' : '') +
+        ? '<div class="listing-actions"><button class="primary" type="button" data-action="choose" data-id="' + escapeHtml(item.id) + '">استفسار عن العرض</button></div>' : "";
+      return '<article class="listing-card" id="listing-' + escapeHtml(item.id) + '">' + gallery +
+        '<div class="listing-card-body"><div class="listing-description">' + escapeHtml(displayText) + '</div>' +
         publicActions + adminActions + '</div></article>';
     }).join("");
+  }
+
+  async function runSmartSearch() {
+    const input = $("smartSearchInput"), button = $("smartSearchButton"), note = $("smartSearchMessage");
+    const query = String(input.value || "").trim();
+    if (!query) return toast("اكتب وصف الحاجة الداير تلقاها.");
+    const candidates = publicListings().map(item => ({
+      id:item.id,
+      text:[item.description,item.model,item.year,item.vehicle_type,item.condition,item.color,item.transmission,item.fuel].filter(Boolean).join(" ")
+    })).filter(item => item.text.trim()).slice(0,100);
+    if (!candidates.length) { note.textContent="ما في عروض منشورة للبحث فيها حالياً."; STATE.filterResults=[]; render(); return; }
+    button.disabled=true; note.textContent="جيميني بيفهم وصفك وبدور في العروض...";
+    try {
+      const response=await fetch("/api/smart-search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query,candidates})});
+      const result=await response.json();
+      if(!response.ok) throw new Error(result.error || "تعذر البحث حالياً.");
+      const ids=new Set(Array.isArray(result.ids)?result.ids.map(String):[]);
+      STATE.filterResults=publicListings().filter(item=>ids.has(String(item.id)));
+      note.textContent=result.message || (STATE.filterResults.length?"دي العروض الأقرب لوصفك.":"ما لقينا عرض مطابق حالياً.");
+      render();
+    } catch(error) { note.textContent=error.message || "حصل خطأ أثناء البحث."; STATE.filterResults=null; render(); }
+    finally { button.disabled=false; }
   }
 
   async function loadProfile() {
@@ -224,7 +214,7 @@
     $("listingFormTitle").textContent = item ? "تعديل العرض " + item.listing_number : "إضافة عرض جديد";
     $("imagePreview").innerHTML = "";
     if (item) {
-      const fields = ["category","vehicle_type","model","year","city","state","condition","description","color","transmission","fuel","document_type","license_state","video_url"];
+      const fields = ["description","video_url"];
       fields.forEach(name => { if (form.elements[name]) form.elements[name].value = item[name] == null ? "" : item[name]; });
       const imgs = Array.isArray(item.image_urls) ? item.image_urls : [];
       $("imagePreview").innerHTML = imgs.map(url => '<img src="' + escapeHtml(safeUrl(url)) + '" alt="صورة حالية">').join("");
@@ -263,7 +253,7 @@
     const form = $("listingForm");
     const data = new FormData(form);
     const values = Object.fromEntries(data.entries());
-    if (!values.category || !values.description || !values.owner_phone) return toast("أكمل نوع العرض والوصف ورقم المالك.");
+    if (!values.description || !values.owner_phone) return toast("أدخل نص العرض ورقم المالك.");
     const existing = STATE.editing;
     const listingNumber = existing ? existing.listing_number : "MLH-" + Date.now().toString().slice(-9);
     const oldImages = existing && Array.isArray(existing.image_urls) ? existing.image_urls : [];
@@ -367,7 +357,7 @@
       links.textContent = "لا توجد بيانات تواصل لهذا العرض.";
       return;
     }
-    const title = [item.model,item.year].filter(Boolean).join(" ") || categoryName(item.category);
+    const title = String(item.description || "العرض").slice(0,100);
     const message = "السلام عليكم، استفسار عن عرض " + title + " رقم " + item.listing_number + " من الملهلب.";
     links.innerHTML = phones.map((phone,index) =>
       '<div class="contact-number"><strong>' + (index === 0 ? "رقم المالك" : "رقم إضافي " + index) + '</strong>' +
@@ -439,9 +429,9 @@
     });
   }
 
-  $("filters").addEventListener("submit",event => { event.preventDefault(); STATE.filterResults = null; render(); });
-  $("filters").addEventListener("reset",() => { STATE.filterResults = null; setTimeout(render,0); });
-  $("newListingBtn").addEventListener("click",() => showListingDialog(null));
+  $("smartSearchForm").addEventListener("submit",event=>{event.preventDefault();void runSmartSearch();});
+  $("smartSearchReset").addEventListener("click",()=>{$("smartSearchInput").value="";$("smartSearchMessage").textContent="";STATE.filterResults=null;render();});
+    $("newListingBtn").addEventListener("click",() => showListingDialog(null));
   $("listingForm").addEventListener("submit",saveListing);
   $("closeListingDialog").addEventListener("click",() => $("listingDialog").close());
   $("cancelListing").addEventListener("click",() => $("listingDialog").close());
@@ -492,7 +482,7 @@
       case "choose":
       case "buy": {
         const title = [item.model,item.year].filter(Boolean).join(" ") || categoryName(item.category);
-        const details = [item.vehicle_type,item.city,item.state,item.condition].filter(Boolean).join("، ");
+        const details = "";
         const message = "السلام عليكم، داير أستفسر عن العرض: " + title + (details ? "، " + details : "") + "، رقم العرض " + item.listing_number + ".";
         window.open("https://wa.me/249964499266?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
         break;
