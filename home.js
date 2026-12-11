@@ -192,7 +192,7 @@
       const open = form.hidden;
       form.hidden = !open;
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.textContent = open
+      toggle.innerHTML = open
         ? (form.dataset.serviceRequest === "insurance" ? "إخفاء طلب التأمين" : "إخفاء طلب الترخيص")
         : (form.dataset.serviceRequest === "insurance" ? icon("send") + " عايز تأمّن شنو؟" : icon("send") + " عايز ترخّص شنو؟");
     }
