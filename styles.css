@@ -583,3 +583,10 @@ h3{line-height:1.5}
 :root[data-theme="dark"] .contact-link:not(.primary){color:#d7e5ff}
 :root[data-theme="dark"] .contact-number,
 :root[data-theme="dark"] .image-preview span{border-color:var(--line);color:var(--text)}
+
+
+/* Brand service promise beside the logo in the site header. */
+.brand-services{display:block;margin-inline-start:4px;padding-inline-start:15px;border-inline-start:2px solid var(--accent);color:var(--text);font-size:15px;font-weight:900;line-height:1.45;white-space:nowrap}
+.brand-services small{color:var(--muted);font-size:12px;font-weight:700}
+@media(max-width:650px){.topbar{gap:10px;padding-inline:12px}.topbar .brand{min-width:0;gap:7px}.topbar .brand-logo{width:42px;height:42px}.brand-services{font-size:12px;padding-inline-start:9px;line-height:1.5}.brand-services small{font-size:11px}.head-actions{margin-inline-start:auto}}
+@media(max-width:360px){.brand-services{font-size:10px;padding-inline-start:7px}.brand-services small{font-size:10px}.topbar .brand-copy small{font-size:9px}}
