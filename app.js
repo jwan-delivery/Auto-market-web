@@ -64,7 +64,6 @@
   function currentFilters() {
     return {
       category: $("filterCategory").value || "",
-      brand: $("filterBrand").value || "",
       state: $("filterState").value || ""
     };
   }
@@ -78,7 +77,6 @@
     const source = STATE.filterResults || (adminMode() ? STATE.listings : publicListings());
     return source.filter(item => {
       return (!f.category || item.category === f.category) &&
-        (!f.brand || String(item.brand || "") === f.brand) &&
         (!f.state || String(item.state || item.city || "") === f.state);
     });
   }
@@ -95,14 +93,12 @@
   function updateFilters() {
     const items = publicListings();
     const categories = [...new Set(items.map(item => item.category))];
-    const brands = [...new Set(items.map(item => item.brand).filter(Boolean))];
     const states = [...new Set(items.map(item => item.state || item.city).filter(Boolean))];
     const categorySelect = $("filterCategory");
     const previousCategory = categorySelect.value;
     categorySelect.innerHTML = '<option value="">كل الأنواع</option>' + categories
       .map(value => '<option value="' + escapeHtml(value) + '">' + escapeHtml(categoryName(value)) + '</option>').join("");
     if (categories.includes(previousCategory)) categorySelect.value = previousCategory;
-    fillSelect("filterBrand", brands, "كل الماركات");
     fillSelect("filterState", states, "كل المناطق");
   }
 
@@ -115,7 +111,7 @@
     $("count").textContent = list.length + " عرض";
     $("empty").hidden = list.length !== 0;
     $("listings").innerHTML = list.map(item => {
-      const title = [item.brand, item.model, item.year].filter(Boolean).join(" ");
+      const title = [item.model, item.year].filter(Boolean).join(" ");
       const images = Array.isArray(item.image_urls) ? item.image_urls.map(safeUrl).filter(Boolean) : [];
       const gallery = images.length
         ? '<div class="listing-gallery">' + images.map((url,i) => '<img src="' + escapeHtml(url) + '" loading="lazy" alt="' + escapeHtml(title || categoryName(item.category)) + ' - صورة ' + (i+1) + '">').join("") + '</div>'
@@ -228,7 +224,7 @@
     $("listingFormTitle").textContent = item ? "تعديل العرض " + item.listing_number : "إضافة عرض جديد";
     $("imagePreview").innerHTML = "";
     if (item) {
-      const fields = ["category","vehicle_type","brand","model","year","city","state","condition","description","color","transmission","fuel","document_type","license_state","video_url"];
+      const fields = ["category","vehicle_type","model","year","city","state","condition","description","color","transmission","fuel","document_type","license_state","video_url"];
       fields.forEach(name => { if (form.elements[name]) form.elements[name].value = item[name] == null ? "" : item[name]; });
       const imgs = Array.isArray(item.image_urls) ? item.image_urls : [];
       $("imagePreview").innerHTML = imgs.map(url => '<img src="' + escapeHtml(safeUrl(url)) + '" alt="صورة حالية">').join("");
@@ -280,7 +276,6 @@
         listing_number:listingNumber,
         category:values.category,
         vehicle_type:values.vehicle_type || null,
-        brand:values.brand || null,
         model:values.model || null,
         year:values.year ? Number(values.year) : null,
         city:values.city || null,
@@ -372,7 +367,7 @@
       links.textContent = "لا توجد بيانات تواصل لهذا العرض.";
       return;
     }
-    const title = [item.brand,item.model,item.year].filter(Boolean).join(" ") || categoryName(item.category);
+    const title = [item.model,item.year].filter(Boolean).join(" ") || categoryName(item.category);
     const message = "السلام عليكم، استفسار عن عرض " + title + " رقم " + item.listing_number + " من الملهلب.";
     links.innerHTML = phones.map((phone,index) =>
       '<div class="contact-number"><strong>' + (index === 0 ? "رقم المالك" : "رقم إضافي " + index) + '</strong>' +
@@ -496,7 +491,7 @@
       case "contact": if (adminMode()) await showContact(item); else toast("بيانات المالك متاحة لإدارة الملهلب فقط."); break;
       case "choose":
       case "buy": {
-        const title = [item.brand,item.model,item.year].filter(Boolean).join(" ") || categoryName(item.category);
+        const title = [item.model,item.year].filter(Boolean).join(" ") || categoryName(item.category);
         const details = [item.vehicle_type,item.city,item.state,item.condition].filter(Boolean).join("، ");
         const message = "السلام عليكم، داير أستفسر عن العرض: " + title + (details ? "، " + details : "") + "، رقم العرض " + item.listing_number + ".";
         window.open("https://wa.me/249964499266?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
