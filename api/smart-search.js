@@ -18,32 +18,19 @@ module.exports = async function handler(req, res) {
 
   const safeCandidates = candidates.map((item) => ({
     id: String(item.id || ""),
-    listing_number: String(item.listing_number || ""),
-    category: String(item.category || ""),
-    vehicle_type: String(item.vehicle_type || ""),
-    brand: String(item.brand || ""),
-    model: String(item.model || ""),
-    year: item.year || null,
-    city: String(item.city || ""),
-    state: String(item.state || ""),
-    condition: String(item.condition || ""),
-    description: String(item.description || "").slice(0, 450),
-    color: String(item.color || ""),
-    transmission: String(item.transmission || ""),
-    fuel: String(item.fuel || ""),
-    license_state: String(item.license_state || "")
-  })).filter((item) => item.id);
+    text: String(item.text || item.description || "").slice(0, 1200)
+  })).filter((item) => item.id && item.text);
 
   const allowed = new Set(safeCandidates.map((item) => item.id));
   const prompt = [
     "أنت مساعد بحث لسوق الملهلب السوداني.",
     "افهم طلب المستخدم باللهجة السودانية أو العربية، وطابقه مع العروض الموجودة فقط.",
-    "راعي المرادفات والأخطاء الإملائية والمعنى، ولا تخترع مواصفات غير موجودة.",
+    "راعي المرادفات والأخطاء الإملائية والمعنى السوداني. كل عرض نص حر؛ استخرج النوع والموديل والمواصفات من نص العرض نفسه، ولا تعتمد على قاعدة بيانات لماركة أو جنس المركبة. لا تخترع مواصفات غير موجودة.",
     "رتب النتائج من الأقرب إلى الأبعد. أرجع فقط معرفات العروض الموجودة في القائمة.",
     "أعد JSON صالحاً فقط بالشكل: {\"ids\":[\"id\"],\"message\":\"جملة عربية قصيرة\"}.",
     "لا تذكر أسعاراً ولا تكشف أرقام تواصل.",
     "طلب المستخدم: " + query,
-    "العروض المتاحة: " + JSON.stringify(safeCandidates)
+    "نصوص العروض المتاحة: " + JSON.stringify(safeCandidates)
   ].join("\n");
 
   try {
