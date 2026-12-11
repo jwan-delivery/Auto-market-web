@@ -6,6 +6,7 @@
   const serviceMessage = document.getElementById("servicePageMessage");
   const serviceDetails = document.getElementById("servicePageDetails");
   const WHATSAPP = "249964499266";
+  const icon = name => '<svg class="ui-icon" aria-hidden="true"><use href="#i-' + name + '" /></svg>';
 
   const pricePages = {
     insurance: {
@@ -105,7 +106,7 @@
       : [["وارد", "ترخيص وارد"], ["تجديد", "تجديد ترخيص"]];
     return '<section class="service-detail-panel service-request-panel">' +
       '<button type="button" class="primary service-request-toggle" aria-expanded="false" aria-controls="serviceRequestForm">' +
-      '📩 ' + requestTitle + '</button>' +
+      icon("send") + ' ' + requestTitle + '</button>' +
       '<p>اضغط الزر، اختار نوع المركبة وحالتها، وبعدها اضغط «تم» لإرسال طلبك للملهلب عبر واتساب.</p>' +
       '<form id="serviceRequestForm" data-service-request="' + kind + '" hidden>' +
       '<label for="requestVehicle">نوع المركبة</label>' +
@@ -134,15 +135,15 @@
       : "";
     const contact = kind === "insurance"
       ? '<section class="service-detail-panel"><h2>مزايا التأمين مع الملهلب</h2><ul>' +
-        '<li>ما ضروري تجينا المكتب؛ أرسل لينا صورة شهادة البحث (الإستيكر) عبر واتساب ونبدأ نتابع ليك الإجراءات.</li>' +
-        '<li>حتى لو شهادة البحث ضاعت، أرسل لينا الصورة المتوفرة عندك ونفيدك بالإجراء المناسب.</li>' +
-        '<li>بعد إكمال التأمين بنرسل ليك الوثيقة PDF أو صورة واضحة، مختومة وموثقة.</li>' +
-        '<li>تقدر تطبع وثيقة التأمين ملونة عند الحاجة من المرور.</li>' +
-        '<li>ممكن نساعدك في التأمين حتى قبل اكتمال ترخيص المركبة، حسب حالتها.</li>' +
-        '<li>التأمين ساري في جميع ولايات السودان.</li>' +
+        '<li><span class="benefit-icon">' + icon("camera") + '</span><span>ما ضروري تجينا المكتب؛ أرسل لينا صورة شهادة البحث (الإستيكر) عبر واتساب ونبدأ نتابع ليك الإجراءات.</span></li>' +
+        '<li><span class="benefit-icon">' + icon("image") + '</span><span>حتى لو شهادة البحث ضاعت، أرسل لينا الصورة المتوفرة عندك ونفيدك بالإجراء المناسب.</span></li>' +
+        '<li><span class="benefit-icon">' + icon("file") + '</span><span>بعد إكمال التأمين بنرسل ليك الوثيقة PDF أو صورة واضحة، مختومة وموثقة.</span></li>' +
+        '<li><span class="benefit-icon">' + icon("printer") + '</span><span>تقدر تطبع وثيقة التأمين ملونة عند الحاجة من المرور.</span></li>' +
+        '<li><span class="benefit-icon">' + icon("badge") + '</span><span>ممكن نساعدك في التأمين حتى قبل اكتمال ترخيص المركبة، حسب حالتها.</span></li>' +
+        '<li><span class="benefit-icon">' + icon("globe") + '</span><span>التأمين ساري في جميع ولايات السودان.</span></li>' +
         '</ul><div class="home-safety-actions">' +
-        '<a class="contact-link primary" href="https://wa.me/' + WHATSAPP + '" target="_blank" rel="noopener noreferrer">واتساب الملهلب 0964499266</a>' +
-        '<a class="contact-link" href="https://chat.whatsapp.com/Jn6tIFizfHKKDwKx1Nxlpf" target="_blank" rel="noopener noreferrer">انضم لقروب الملهلب</a>' +
+        '<a class="contact-link primary" href="https://wa.me/' + WHATSAPP + '" target="_blank" rel="noopener noreferrer">' + icon("whatsapp") + ' واتساب الملهلب 0964499266</a>' +
+        '<a class="contact-link" href="https://chat.whatsapp.com/Jn6tIFizfHKKDwKx1Nxlpf" target="_blank" rel="noopener noreferrer">' + icon("whatsapp") + ' انضم لقروب الملهلب</a>' +
         '</div></section>'
       : '<section class="service-detail-panel"><h2>ملاحظات الترخيص</h2><ul>' +
         '<li>الرسوم المعروضة تخص ولاية البحر الأحمر فقط.</li>' +
@@ -156,16 +157,16 @@
       warning +
       buildRequestForm(kind) +
       '<section class="service-detail-panel"><h2>' + page.heading + '</h2><div class="price-list">' +
-      '<h3>الترخيص الجديد</h3>' + page.rows.map(row =>
-        '<div class="price-row"><strong>' + row[0] + '</strong><span class="price-current">' + row[1] + ' <small>جنيه</small></span>' +
+      (kind === "licensing" ? '<h3 class="service-subheading">' + icon("file") + 'الترخيص الجديد</h3>' : '') + page.rows.map(row =>
+        '<div class="price-row"><span class="vehicle-icon">' + icon(row[0] === "موتر" ? "bike" : "car") + '</span><strong>' + row[0] + '</strong><span class="price-current">' + row[1] + ' <small>جنيه</small></span>' +
         (row[2] ? '<span class="price-old">السعر السابق: ' + row[2] + ' جنيه</span>' : '') + '</div>'
       ).join("") +
-      (page.renewalRows ? '<h3>تجديد الترخيص</h3>' + page.renewalRows.map(row =>
-        '<div class="price-row"><strong>' + row[0] + '</strong><span class="price-current">' + row[1] + ' <small>جنيه</small></span></div>'
+      (page.renewalRows ? '<h3 class="service-subheading">' + icon("clock") + 'تجديد الترخيص</h3>' + page.renewalRows.map(row =>
+        '<div class="price-row"><span class="vehicle-icon">' + icon(row[0] === "موتر" ? "bike" : "car") + '</span><strong>' + row[0] + '</strong><span class="price-current">' + row[1] + ' <small>جنيه</small></span></div>'
       ).join("") : '') +
       '</div></section>' + contact +
       '<p class="service-disclaimer">' + page.note + '</p>' +
-      '<button type="button" class="primary" data-show-offers>العودة للعروض</button>';
+      '<button type="button" class="primary" data-show-offers>' + icon("back") + ' العودة للعروض</button>';
 
     serviceDetails.hidden = false;
     activateMenu(kind);
