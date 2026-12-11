@@ -97,7 +97,7 @@
 
     <section class="feed">
       <section id="adminPanel" class="admin-panel glass" hidden>
-        <div class="admin-heading"><div><span class="section-kicker">إدارة الملهلب</span><h2>المسودات والعروض</h2></div><button id="newListingBtn" class="primary" type="button"><svg class="ui-icon"><use href="#i-plus"/></svg> إضافة عرض</button></div>
+        <div class="admin-heading"><div><span class="section-kicker">إدارة الملهلب</span><h2>المسودات والعروض</h2></div><div class="admin-heading-actions"><button id="newListingBtn" class="primary" type="button"><svg class="ui-icon"><use href="#i-plus"/></svg> إضافة عرض</button><button id="adminLogoutBtn" class="quiet-btn" type="button">تسجيل الخروج</button></div></div>
         <p class="muted-note">أي عرض جديد يُحفظ كمسودة. راجع البيانات والصور ثم انشره بنفسك.</p>
       </section>
 
@@ -136,13 +136,16 @@
         <input type="hidden" name="category" value="other">
         <label class="full-field">نص العرض كما سيظهر للناس *<textarea name="description" rows="9" required placeholder="انسخ العرض واكتبه هنا بنفس طريقة منشور فيسبوك..."></textarea></label>
         <label class="full-field">رقم واتساب / هاتف المالك (خاص بالإدارة) *<input name="owner_phone" type="tel" required placeholder="09..."></label>
+        <label>السعر النهائي للصفقة (خاص بالإدارة)<input name="final_price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="اكتب السعر النهائي"></label>
+        <label>عمولة الملهلب (تحددها يدوياً)<input name="commission" type="number" min="0" step="0.01" inputmode="decimal" placeholder="اكتب عمولتك"></label>
+        <div class="owner-net-preview full-field"><strong>صافي حق المالك:</strong> <output id="ownerNetPreview">لم يُحدد السعر النهائي بعد</output></div>
         <label class="full-field">صور العرض (اختياري)<input id="imageFiles" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif"></label>
         <div id="imagePreview" class="image-preview full-field"></div>
         <label class="full-field">رابط فيديو اختياري<input name="video_url" type="url" placeholder="https://..."></label>
         <label class="full-field">ملاحظات داخلية (اختياري)<textarea name="internal_notes" rows="2" placeholder="ملاحظات داخلية لا تظهر للناس"></textarea></label>
       </div>
       <div class="form-actions"><button class="primary" type="submit">حفظ كمسودة</button><button class="quiet-btn" type="button" id="cancelListing">إلغاء</button></div>
-      <p class="dialog-hint">رقم المالك والملاحظات الداخلية محفوظة في جدول خاص ولا تظهر في الإعلان العام. النشر يتم يدوياً من لوحة الإدارة.</p>
+      <p class="dialog-hint">رقم المالك والسعر النهائي والعمولة وصافي المالك بيانات إدارية سرية لا تظهر للزوار أو في الإعلان. النشر يتم يدوياً من لوحة الإدارة.</p>
     </form>
   </dialog>
 
