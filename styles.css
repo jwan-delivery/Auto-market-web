@@ -136,7 +136,7 @@ body.market-active .search-wrap{display:flex}
 body.market-active .topbar{position:sticky}
 body.market-active .notice{display:none}
 body.market-active #installCta:not([hidden]){display:grid}
-body.market-active .app-bottom-nav{display:none!important}
+body.market-active .app-bottom-nav{display:grid!important}
 @media(max-width:560px){
   body:not(.market-active) .topbar{padding:14px 16px}
   .home-page{width:calc(100% - 26px);margin-top:5px}
@@ -239,3 +239,15 @@ body{line-height:1.65;text-rendering:optimizeLegibility;-webkit-font-smoothing:a
 h1,h2,h3,.brand-copy strong,.service-card-copy strong,.listing-card-body h3{letter-spacing:normal}
 button,input,select,textarea{letter-spacing:normal}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+
+/* Reliable touch controls and accessible non-blue focus feedback */
+html,body,button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,a,[role="button"]{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+body:not(.market-active) #menuToggle{display:none}
+body:not(.market-active) #marketPage{display:none!important}
+@media(max-width:650px){
+  body.market-active .app-bottom-nav{display:grid!important}
+  body:not(.market-active) .app-bottom-nav{display:none!important}
+}
