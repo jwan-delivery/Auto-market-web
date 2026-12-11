@@ -220,8 +220,8 @@
 
   function updateAuthMode() {
     const signup = false;
-    $("authTitle").textContent = signup ? "إنشاء حساب" : "دخول الحساب";
-    $("authSubmit").textContent = signup ? "إنشاء الحساب" : "دخول";
+    $("authTitle").textContent = "دخول الإدارة";
+    $("authSubmit").textContent = "دخول";
 
     $("authHint").textContent = "الدخول مخصص لمدير الملهلب عبر هذا المسار فقط.";
   }
@@ -344,7 +344,7 @@
   }
 
   async function deleteListing(item) {
-    if (!STATE.isAdmin || !item) return;
+    if (!adminMode() || !item) return;
     if (!confirm("متأكد من حذف العرض " + item.listing_number + "؟")) return;
     const {error} = await db.from("listings").delete().eq("id",item.id);
     if (error) return toast("تعذر حذف العرض: " + error.message);
@@ -459,7 +459,6 @@
     if (!db) return toast("إعداد Supabase غير مكتمل.");
     const email = $("authEmail").value.trim();
     const password = $("authPassword").value;
-    const signup = $("authForm").dataset.mode === "signup";
     $("authSubmit").disabled = true;
     try {
       const result = await db.auth.signInWithPassword({email,password});
@@ -473,7 +472,7 @@
         toast(adminMode() ? "مرحباً بك في إدارة الملهلب." : "تم تسجيل الدخول.");
       }
     } catch (error) {
-      toast("تعذر إكمال الدخول: " + error.message);
+      toast("تعذر تسجيل الدخول: " + error.message);
     } finally {
       $("authSubmit").disabled = false;
     }
