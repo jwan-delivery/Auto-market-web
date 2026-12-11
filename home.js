@@ -30,6 +30,8 @@
   function openFilters() {
     openCars();
     document.body.classList.add("menu-open");
+    document.getElementById("sidePanel")?.setAttribute("aria-hidden", "false");
+    document.getElementById("menuBackdrop")?.setAttribute("aria-hidden", "false");
     const toggle = document.getElementById("menuToggle");
     toggle?.setAttribute("aria-expanded", "true");
     toggle?.setAttribute("aria-label", "إغلاق القائمة");
