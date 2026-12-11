@@ -195,7 +195,7 @@
       toggle.setAttribute("aria-expanded", String(open));
       toggle.textContent = open
         ? (form.dataset.serviceRequest === "insurance" ? "إخفاء طلب التأمين" : "إخفاء طلب الترخيص")
-        : (form.dataset.serviceRequest === "insurance" ? "📩 عايز تأمّن شنو؟" : "📩 عايز ترخّص شنو؟");
+        : (form.dataset.serviceRequest === "insurance" ? icon("send") + " عايز تأمّن شنو؟" : icon("send") + " عايز ترخّص شنو؟");
     }
   });
 
