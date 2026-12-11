@@ -98,6 +98,6 @@
   });
 
   // Start at the service home screen; /admin remains on the marketplace for authentication.
-  if (/^\\/admin\\/?$/.test(window.location.pathname)) openCars();
+  if (window.location.pathname === "/admin" || window.location.pathname === "/admin/") openCars();
   else goHome();
 })();
