@@ -33,11 +33,11 @@
     <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="ابحث عن عرض..." aria-label="بحث"></label>
     <div class="head-actions">
       <button class="icon-btn" id="themeBtn" type="button" aria-label="تغيير المظهر">◐</button>
-      <button class="login-btn" id="loginBtn" type="button">دخول</button>
+      <button class="login-btn" id="loginBtn" type="button">إدارة</button>
     </div>
   </header>
 
-  <main id="homePage" class="home-page">
+  <main id="homePage" class="home-page" hidden>
     <section class="home-welcome">
       <img class="home-welcome-logo" src="/assets/almalhalab-logo.svg" alt="شعار الملهلب" width="76" height="76">
       <div class="home-welcome-copy">
@@ -71,7 +71,7 @@
     </section>
   </main>
 
-  <footer id="homeFooter" class="home-footer">
+  <footer id="homeFooter" class="home-footer" hidden>
     <img src="/assets/almalhalab-logo.svg" alt="" width="30" height="30">
     <strong>الملهلب</strong><span>مع الملهلب حتركب حتركب</span><small>© <span id="homeYear"></span></small>
   </footer>
@@ -88,8 +88,8 @@
     </section>
   </main>
 
-  <main id="marketPage" class="layout" hidden>
-    <button type="button" class="back-home-btn market-back-btn" data-go-home>← الرئيسية</button>
+  <main id="marketPage" class="layout">
+    <button type="button" class="back-home-btn market-back-btn" data-go-home>← الخدمات</button>
     <aside class="side-panel glass">
       <div class="section-kicker">تصفية العروض</div>
       <h2>فتّش عن طلبك</h2>
