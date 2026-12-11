@@ -78,20 +78,25 @@
     button.addEventListener("click", () => {
       const target = button.dataset.appNav;
       navButtons.forEach(item => item.removeAttribute("aria-current"));
+      const navigation = window.AlmalhalabNavigation;
 
       if (target === "home") {
-        document.querySelector(".hero")?.scrollIntoView({behavior:"smooth",block:"start"});
+        navigation?.goHome();
       } else if (target === "search") {
-        const search = document.getElementById("search");
-        search?.scrollIntoView({behavior:"smooth",block:"center"});
-        search?.focus({preventScroll:true});
+        navigation?.openMarket();
+        window.setTimeout(() => {
+          const search = document.getElementById("search");
+          search?.focus({ preventScroll: true });
+          search?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 80);
       } else if (target === "filters") {
-        document.querySelector(".side-panel")?.scrollIntoView({behavior:"smooth",block:"start"});
+        navigation?.openFilters();
       } else if (target === "account") {
-        document.getElementById("loginBtn")?.click();
+        window.location.assign("/admin");
+        return;
       }
 
-      button.setAttribute("aria-current","page");
+      button.setAttribute("aria-current", "page");
     });
   });
 })();
