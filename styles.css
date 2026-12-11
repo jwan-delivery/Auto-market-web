@@ -612,3 +612,10 @@ button .ui-icon,a .ui-icon{margin-inline-end:7px}
 .service-info-card>.ui-icon{width:30px;height:30px;margin-bottom:8px}
 .service-warning-panel strong{display:flex;align-items:center;gap:8px}
 @media(max-width:650px){.nav-icon{width:34px;height:34px}}
+
+
+/* Private deal amounts in the admin listing editor. */
+.admin-heading-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.owner-net-preview{padding:12px 14px;border:1px dashed var(--line);border-radius:12px;background:var(--bg);color:var(--text);font-weight:800}
+.owner-net-preview output{font-weight:900}
+@media(max-width:560px){.admin-heading-actions{width:100%}.admin-heading-actions button{flex:1}}
