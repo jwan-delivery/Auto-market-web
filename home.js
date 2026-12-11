@@ -5,7 +5,7 @@
   const serviceTitle = document.getElementById("servicePageTitle");
   const serviceMessage = document.getElementById("servicePageMessage");
   const serviceDetails = document.getElementById("servicePageDetails");
-  const WHATSAPP = "24964499266";
+  const WHATSAPP = "249964499266";
 
   const pricePages = {
     insurance: {
