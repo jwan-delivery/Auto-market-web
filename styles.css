@@ -590,3 +590,25 @@ h3{line-height:1.5}
 .brand-services small{color:var(--muted);font-size:12px;font-weight:700}
 @media(max-width:650px){.topbar{gap:10px;padding-inline:12px}.topbar .brand{min-width:0;gap:7px}.topbar .brand-logo{width:42px;height:42px}.brand-services{font-size:12px;padding-inline-start:9px;line-height:1.5}.brand-services small{font-size:11px}.head-actions{margin-inline-start:auto}}
 @media(max-width:360px){.brand-services{font-size:10px;padding-inline-start:7px}.brand-services small{font-size:10px}.topbar .brand-copy small{font-size:9px}}
+
+
+/* Unified SVG icon system */
+.icon-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ui-icon{width:1.22em;height:1.22em;display:inline-block;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button .ui-icon,a .ui-icon{margin-inline-end:7px}
+.menu-toggle .ui-icon,.icon-btn .ui-icon,.drawer-close .ui-icon,.close-btn .ui-icon{margin:0;width:22px;height:22px}
+.nav-icon{width:38px;height:38px;border-radius:12px;display:inline-grid;place-items:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--text);margin-inline-end:9px}
+.nav-icon .ui-icon{width:22px;height:22px;margin:0}
+.drawer-nav-item{display:flex;align-items:center;gap:3px}
+.section-kicker .ui-icon{margin-inline-end:5px}
+.primary,.quiet-btn,.action,.listing-admin-actions button,.listing-actions button,.contact-link{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.listing-actions .ui-icon,.listing-admin-actions .ui-icon{width:17px;height:17px}
+.service-benefit-list{list-style:none;padding:0;margin:14px 0;display:grid;gap:12px}
+.service-benefit-list li{display:flex;align-items:flex-start;gap:11px;line-height:1.9}
+.service-benefit-list .benefit-icon{width:36px;height:36px;display:grid;place-items:center;flex:none;border-radius:12px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--text)}
+.service-benefit-list .benefit-icon .ui-icon{width:20px;height:20px;margin:0}
+.price-row .vehicle-icon{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:11px;background:color-mix(in srgb,var(--accent) 17%,transparent)}
+.price-row .vehicle-icon .ui-icon{width:20px;height:20px;margin:0}
+.service-info-card>.ui-icon{width:30px;height:30px;margin-bottom:8px}
+.service-warning-panel strong{display:flex;align-items:center;gap:8px}
+@media(max-width:650px){.nav-icon{width:34px;height:34px}}
