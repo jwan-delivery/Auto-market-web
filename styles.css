@@ -251,3 +251,7 @@ body:not(.market-active) #marketPage{display:none!important}
   body.market-active .app-bottom-nav{display:grid!important}
   body:not(.market-active) .app-bottom-nav{display:none!important}
 }
+
+/* Keep the close control above the drawer surface on touch screens. */
+#marketPage .side-panel .drawer-heading{position:relative;z-index:2}
+#marketPage .side-panel .drawer-close{position:relative;z-index:3;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
