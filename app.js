@@ -457,6 +457,16 @@
     if (event.key === "Escape") setMenuOpen(false);
   });
 
+  // Give the vehicle-search drawer close control its own direct handler.
+  const closeMenuButton = $("closeMenu");
+  if (closeMenuButton) {
+    closeMenuButton.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      setMenuOpen(false);
+    });
+  }
+
   $("search").addEventListener("input",() => { STATE.filterResults = null; render(); });
   $("filters").addEventListener("submit",event => { event.preventDefault(); STATE.filterResults = null; render(); });
   $("filters").addEventListener("reset",() => { STATE.filterResults = null; setTimeout(render,0); });
