@@ -63,11 +63,9 @@
 
   function currentFilters() {
     return {
-      q: ($("search").value || "").trim().toLowerCase(),
       category: $("filterCategory").value || "",
       brand: $("filterBrand").value || "",
-      state: $("filterState").value || "",
-      year: Number($("filterYear").value || 0)
+      state: $("filterState").value || ""
     };
   }
 
@@ -79,17 +77,9 @@
     const f = currentFilters();
     const source = STATE.filterResults || (adminMode() ? STATE.listings : publicListings());
     return source.filter(item => {
-      const text = [
-        item.listing_number, item.category, item.vehicle_type, item.brand, item.model,
-        item.year, item.city, item.state, item.condition, item.description,
-        item.color, item.transmission, item.fuel, item.document_type, item.license_state,
-        JSON.stringify(item.attributes || {})
-      ].join(" ").toLowerCase();
-      return (!f.q || text.includes(f.q)) &&
-        (!f.category || item.category === f.category) &&
+      return (!f.category || item.category === f.category) &&
         (!f.brand || String(item.brand || "") === f.brand) &&
-        (!f.state || String(item.state || item.city || "") === f.state) &&
-        (!f.year || Number(item.year || 0) >= f.year);
+        (!f.state || String(item.state || item.city || "") === f.state);
     });
   }
 
@@ -391,47 +381,6 @@
     ).join("");
   }
 
-  async function smartSearch() {
-    const query = $("smartQuery").value.trim();
-    if (!query) return toast("اكتب وصف الحاجة البتفتش عنها.");
-    const button = $("smartSearchBtn");
-    const note = $("smartSearchNote");
-    button.disabled = true;
-    button.textContent = "جاري البحث...";
-    note.textContent = "جاري فهم وصفك ومطابقته مع العروض المنشورة...";
-    try {
-      const candidates = publicListings().slice(0,80).map(item => ({
-        id:item.id, listing_number:item.listing_number, category:item.category,
-        vehicle_type:item.vehicle_type, brand:item.brand, model:item.model, year:item.year,
-        city:item.city, state:item.state, condition:item.condition, description:item.description,
-        color:item.color, transmission:item.transmission, fuel:item.fuel, license_state:item.license_state
-      }));
-      const response = await fetch("/api/smart-search",{
-        method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({query,candidates})
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "تعذر تشغيل البحث الذكي.");
-      const ids = Array.isArray(result.ids) ? result.ids : [];
-      const byId = new Map(candidates.map(item => [item.id,item]));
-      const ordered = ids.map(id => byId.get(id)).filter(Boolean);
-      STATE.filterResults = ordered.length ? ordered.map(item => STATE.listings.find(row => row.id === item.id)).filter(Boolean) : [];
-      render();
-      note.textContent = result.message || ("وجدنا " + ordered.length + " عرض مطابق لوصفك.");
-      $("listings").scrollIntoView({behavior:"smooth",block:"start"});
-    } catch (error) {
-      STATE.filterResults = null;
-      render();
-      note.textContent = error.message.includes("GEMINI_API_KEY")
-        ? "البحث العادي شغال. باقي إضافة مفتاح Gemini في إعدادات Vercel لتفعيل المطابقة الذكية."
-        : error.message;
-      toast("البحث الذكي غير متاح حالياً. تقدر تستخدم البحث والفلاتر العادية.");
-    } finally {
-      button.disabled = false;
-      button.textContent = "بحث ذكي ✦";
-    }
-  }
-
   function setMenuOpen(open) {
     const isOpen = Boolean(open);
     document.body.classList.toggle("menu-open", isOpen);
@@ -470,6 +419,14 @@
       setMenuOpen(false);
       return;
     }
+    const menuPage = event.target.closest("[data-menu-page]");
+    if (menuPage) {
+      const page = menuPage.dataset.menuPage;
+      setMenuOpen(false);
+      if (page === "offers") window.AlmalhalabNavigation?.openMarket();
+      else window.AlmalhalabNavigation?.openService(page);
+      return;
+    }
     const panelButton = event.target.closest("#sidePanel button");
     if (panelButton && panelButton.id !== "closeMenu") setMenuOpen(false);
   });
@@ -487,11 +444,8 @@
     });
   }
 
-  $("search").addEventListener("input",() => { STATE.filterResults = null; render(); });
   $("filters").addEventListener("submit",event => { event.preventDefault(); STATE.filterResults = null; render(); });
   $("filters").addEventListener("reset",() => { STATE.filterResults = null; setTimeout(render,0); });
-  $("smartSearchBtn").addEventListener("click",smartSearch);
-  $("smartQuery").addEventListener("keydown",event => { if (event.key === "Enter") { event.preventDefault(); smartSearch(); } });
   $("newListingBtn").addEventListener("click",() => showListingDialog(null));
   $("listingForm").addEventListener("submit",saveListing);
   $("closeListingDialog").addEventListener("click",() => $("listingDialog").close());
