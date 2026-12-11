@@ -498,7 +498,7 @@
         break;
       }
       case "share": {
-        const title = [item.brand,item.model,item.year].filter(Boolean).join(" ") || categoryName(item.category);
+        const title = [item.model,item.year].filter(Boolean).join(" ") || categoryName(item.category);
         const text = "الملهلب — " + title + "\nرقم العرض: " + item.listing_number + "\n" + location.href;
         try {
           if (navigator.share) await navigator.share({title:"عرض من الملهلب",text});
