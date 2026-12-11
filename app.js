@@ -143,12 +143,13 @@
       const adminActions = adminMode()
         ? '<div class="listing-admin-actions"><span class="listing-status status-' + escapeHtml(item.status) + '">' + escapeHtml(statusLabel(item.status)) + '</span>' +
           '<button type="button" data-action="edit" data-id="' + escapeHtml(item.id) + '">تعديل</button>' +
+          '<button type="button" data-action="contact" data-id="' + escapeHtml(item.id) + '">بيانات المالك</button>' +
           (item.status === "published" ? '<button type="button" data-action="hide" data-id="' + escapeHtml(item.id) + '">إخفاء</button><button type="button" data-action="sold" data-id="' + escapeHtml(item.id) + '">تم البيع</button>' :
           item.status === "draft" || item.status === "hidden" ? '<button type="button" data-action="publish" data-id="' + escapeHtml(item.id) + '">نشر</button>' :
           '<button type="button" data-action="hide" data-id="' + escapeHtml(item.id) + '">إخفاء</button>') +
           '<button type="button" data-action="delete" data-id="' + escapeHtml(item.id) + '">حذف</button></div>' : "";
       const publicActions = item.status === "published"
-        ? '<div class="listing-actions"><button class="primary" type="button" data-action="contact" data-id="' + escapeHtml(item.id) + '">تواصل مع المالك</button><button class="quiet-btn" type="button" data-action="share" data-id="' + escapeHtml(item.id) + '">مشاركة</button></div>'
+        ? '<div class="listing-actions"><button class="primary" type="button" data-action="choose" data-id="' + escapeHtml(item.id) + '">اختر</button><button class="quiet-btn" type="button" data-action="buy" data-id="' + escapeHtml(item.id) + '">شراء</button></div>'
         : '<div class="listing-actions"><span class="muted-note">هذا العرض ' + escapeHtml(statusLabel(item.status)) + '</span></div>';
       return '<article class="listing-card" id="listing-' + escapeHtml(item.id) + '">' +
         '<div class="listing-card-top"><span class="listing-category">' + escapeHtml(categoryName(item.category)) + '</span><small>رقم العرض: ' + escapeHtml(item.listing_number) + '</small></div>' +
@@ -364,6 +365,7 @@
   }
 
   async function showContact(item) {
+    if (!adminMode()) { toast("بيانات المالك متاحة لإدارة الملهلب فقط."); return; }
     const dialog = getContactDialog();
     const links = $("contactLinks");
     links.textContent = "جاري جلب بيانات التواصل...";
@@ -537,7 +539,15 @@
       case "hide": await setListingStatus(item,"hidden"); break;
       case "sold": await setListingStatus(item,"sold"); break;
       case "delete": await deleteListing(item); break;
-      case "contact": await showContact(item); break;
+      case "contact": if (adminMode()) await showContact(item); else toast("بيانات المالك متاحة لإدارة الملهلب فقط."); break;
+      case "choose":
+      case "buy": {
+        const title = [item.brand,item.model,item.year].filter(Boolean).join(" ") || categoryName(item.category);
+        const details = [item.vehicle_type,item.city,item.state,item.condition].filter(Boolean).join("، ");
+        const message = "السلام عليكم، داير أستفسر عن العرض: " + title + (details ? "، " + details : "") + "، رقم العرض " + item.listing_number + ".";
+        window.open("https://wa.me/249964499266?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+        break;
+      }
       case "share": {
         const title = [item.brand,item.model,item.year].filter(Boolean).join(" ") || categoryName(item.category);
         const text = "الملهلب — " + title + "\nرقم العرض: " + item.listing_number + "\n" + location.href;
