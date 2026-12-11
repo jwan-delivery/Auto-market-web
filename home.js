@@ -27,6 +27,16 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function openFilters() {
+    openCars();
+    document.body.classList.add("menu-open");
+    const toggle = document.getElementById("menuToggle");
+    toggle?.setAttribute("aria-expanded", "true");
+    toggle?.setAttribute("aria-label", "إغلاق القائمة");
+  }
+
+  window.AlmalhalabNavigation = { goHome, openMarket: openCars, openFilters };
+
   function openInfo(kind) {
     const pages = {
       insurance: {
@@ -86,4 +96,8 @@
   document.querySelectorAll("[data-go-home]").forEach(button => {
     button.addEventListener("click", goHome);
   });
+
+  // Start at the service home screen; /admin remains on the marketplace for authentication.
+  if (/^\\/admin\\/?$/.test(window.location.pathname)) openCars();
+  else goHome();
 })();
