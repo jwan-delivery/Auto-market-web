@@ -5,95 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111111">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="icon" type="image/svg+xml" href="assets/almalhalab-logo.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/almalhalab-logo.svg">
   <link rel="canonical" href="https://almalhalab.vercel.app/">
-  <title>الملهلب | سوق السيارات السوداني – مع الملهلب حتركب حتركب</title>
-  <meta name="description" content="الملهلب للعروض الملهلبة: سوق السيارات السوداني لعرض وشراء السيارات. تصفح عروض السيارات في ولايات السودان، قارن الأسعار والموديلات، وتواصل مباشرة مع البائع عبر الهاتف وواتساب.">
-  <meta name="keywords" content="الملهلب, الملهلب للسيارات, سوق السيارات السوداني, سيارات للبيع في السودان, سيارات الخرطوم, عروض سيارات السودان, شراء سيارات, بيع سيارات">
+  <title>الملهلب | سوق العروض السوداني</title>
+  <meta name="description" content="الملهلب للعروض الملهلبة: سوق سوداني للسيارات والمواتر والركشات والهواتف، مع تواصل مباشر وخدمات الملهلب.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_SD">
   <meta property="og:site_name" content="الملهلب">
-  <meta property="og:title" content="الملهلب | سوق السيارات السوداني">
-  <meta property="og:description" content="مع الملهلب حتركب حتركب. تصفح عروض السيارات في السودان وتواصل مباشرة مع البائع.">
+  <meta property="og:title" content="الملهلب | للعروض الملهلبة">
+  <meta property="og:description" content="مع الملهلب حتركب حتركب. تصفح العروض وتواصل مع البائع.">
   <meta property="og:url" content="https://almalhalab.vercel.app/">
   <meta property="og:image" content="https://almalhalab.vercel.app/assets/almalhalab-logo.svg">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="الملهلب | سوق السيارات السوداني">
-  <meta name="twitter:description" content="الملهلب للعروض الملهلبة. بيع وشراء السيارات في السودان.">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "الملهلب",
-    "alternateName": "Almulahlib",
-    "url": "https://almalhalab.vercel.app/",
-    "description": "سوق السيارات السوداني لعرض وشراء السيارات والتواصل المباشر مع البائع.",
-    "inLanguage": "ar"
-  }
-  </script>
-    <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="الملهلب">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="application-name" content="الملهلب">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="topbar simple-topbar">
     <a class="brand" href="/" aria-label="الملهلب - الرئيسية" data-go-home>
-      <img class="brand-logo" src="assets/almalhalab-logo.svg" alt="" width="52" height="52">
+      <img class="brand-logo" src="/assets/almalhalab-logo.svg" alt="" width="48" height="48">
       <span class="brand-copy"><strong>الملهلب</strong><small>للعروض الملهلبة</small></span>
     </a>
-    <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="ابحث عن السيارة أو الماركة" aria-label="بحث"></label>
-    <div class="head-actions"><button class="login-btn" id="loginBtn">دخول</button></div>
+    <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="ابحث عن عرض..." aria-label="بحث"></label>
+    <div class="head-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="تغيير المظهر">◐</button>
+      <button class="login-btn" id="loginBtn" type="button">إدارة</button>
+    </div>
   </header>
-  <main id="homePage" class="home-page">
+
+  <main id="homePage" class="home-page" hidden>
     <section class="home-welcome">
-      <img class="home-welcome-logo" src="assets/almalhalab-logo.svg" alt="شعار الملهلب" width="76" height="76">
+      <img class="home-welcome-logo" src="/assets/almalhalab-logo.svg" alt="شعار الملهلب" width="76" height="76">
       <div class="home-welcome-copy">
-        <span class="home-eyebrow">خدمات السيارات في السودان</span>
+        <span class="home-eyebrow">سوق وخدمات في السودان</span>
         <h1>مع الملهلب <span>حتركب حتركب</span></h1>
         <p>الملهلب للعروض الملهلبة</p>
-      </div>
-    </section>
-
-    <section class="home-safety-notice" aria-labelledby="safetyNoticeTitle">
-      <div class="home-safety-heading">
-        <span class="home-safety-icon" aria-hidden="true">⚠️</span>
-        <div>
-          <span class="home-eyebrow">تنبيه مروري مهم</span>
-          <h2 id="safetyNoticeTitle">الرخصة والترخيص ما موضوع بسيط</h2>
-        </div>
-      </div>
-      <p>الحادث بدون رخصة قيادة سارية أو ترخيص ساري ممكن يسبب ليك خسائر ومساءلة. وحتى لو الطرف التاني عنده تأمين شامل، ما مضمون إنو يغطي كل الأضرار؛ التغطية بتتحدد حسب شروط الوثيقة والقواعد المعمول بها.</p>
-      <p class="home-safety-reminder"><strong>انتبه:</strong> ما تدي القاصر مفتاح العربية، حتى لو المشوار قريب.</p>
-      <div class="home-safety-actions">
-        <button type="button" data-open-service="insurance">أسعار التأمين</button>
-        <button type="button" data-open-service="licensing">أسعار الترخيص</button>
       </div>
     </section>
 
     <section class="service-list" aria-label="خدمات الملهلب">
       <button type="button" class="service-card" data-open-market>
         <span class="service-icon" aria-hidden="true">🚘</span>
-        <span class="service-card-copy"><strong>السيارات</strong><small>بيع وشراء ومشاهدة عروض السيارات</small></span>
+        <span class="service-card-copy"><strong>العروض</strong><small>سيارات ومواتر وركشات وهواتف</small></span>
         <span class="service-arrow" aria-hidden="true">←</span>
       </button>
-
       <button type="button" class="service-card" data-open-service="insurance">
         <span class="service-icon" aria-hidden="true">🛡️</span>
         <span class="service-card-copy"><strong>أسعار التأمين</strong><small>اعرف أسعار التأمين ومعلوماته</small></span>
         <span class="service-arrow" aria-hidden="true">←</span>
       </button>
-
       <button type="button" class="service-card" data-open-service="licensing">
         <span class="service-icon" aria-hidden="true">📄</span>
         <span class="service-card-copy"><strong>أسعار الترخيص</strong><small>اعرف رسوم الترخيص ومعلوماته</small></span>
         <span class="service-arrow" aria-hidden="true">←</span>
       </button>
-
       <div class="service-card service-card-disabled" aria-disabled="true">
         <span class="service-icon" aria-hidden="true">🚢</span>
         <span class="service-card-copy"><strong>أسعار الجمارك</strong><small>نعمل على تجهيز هذه الخدمة</small></span>
@@ -102,17 +71,15 @@
     </section>
   </main>
 
-  <footer id="homeFooter" class="home-footer">
-    <img src="assets/almalhalab-logo.svg" alt="" width="30" height="30">
-    <strong>الملهلب</strong>
-    <span>مع الملهلب حتركب حتركب</span>
-    <small>© <span id="homeYear"></span></small>
+  <footer id="homeFooter" class="home-footer" hidden>
+    <img src="/assets/almalhalab-logo.svg" alt="" width="30" height="30">
+    <strong>الملهلب</strong><span>مع الملهلب حتركب حتركب</span><small>© <span id="homeYear"></span></small>
   </footer>
 
   <main id="serviceInfoPage" class="service-info-page" hidden>
     <button type="button" class="back-home-btn" data-go-home>← الرئيسية</button>
     <section class="service-info-card">
-      <img src="assets/almalhalab-logo.svg" alt="" width="64" height="64">
+      <img src="/assets/almalhalab-logo.svg" alt="" width="64" height="64">
       <span class="home-eyebrow">خدمات الملهلب</span>
       <h1 id="servicePageTitle"></h1>
       <p id="servicePageMessage"></p>
@@ -121,44 +88,60 @@
     </section>
   </main>
 
-
-  <main id="marketPage" class="layout" hidden>
-    <button type="button" class="back-home-btn market-back-btn" data-go-home>← الرئيسية</button>
+  <main id="marketPage" class="layout">
+    <button type="button" class="back-home-btn market-back-btn" data-go-home>← الخدمات</button>
     <aside class="side-panel glass">
-      <div class="section-kicker">ابحث بذكاء</div><h2>اعثر على سيارتك</h2>
+      <div class="section-kicker">تصفية العروض</div>
+      <h2>فتّش عن طلبك</h2>
       <form id="filters" class="filters">
-        <label>نوع السيارة<input id="filterType" placeholder="مثال: سيدان، SUV"></label>
-        <label>الماركة<select id="filterBrand"><option value="">كل الماركات</option><option>Toyota</option><option>Hyundai</option><option>Kia</option><option>Nissan</option><option>Mercedes-Benz</option><option>BMW</option><option>Honda</option><option>Other</option></select></label>
-        <div class="two-col"><label>السعر من<input id="priceMin" type="number" min="0" placeholder="0"></label><label>إلى<input id="priceMax" type="number" min="0" placeholder="أي سعر"></label></div>
-        <label>الولاية<select id="filterState"><option value="">كل الولايات</option><option>الخرطوم</option><option>الجزيرة</option><option>نهر النيل</option><option>البحر الأحمر</option><option>كسلا</option><option>القضارف</option><option>سنار</option><option>النيل الأبيض</option><option>النيل الأزرق</option><option>الشمالية</option><option>شمال كردفان</option><option>جنوب كردفان</option><option>غرب كردفان</option><option>شمال دارفور</option><option>جنوب دارفور</option><option>غرب دارفور</option><option>وسط دارفور</option><option>شرق دارفور</option></select></label>
-        <div class="two-col"><label>من سنة<input id="yearMin" type="number" min="1950" max="2027" placeholder="2015"></label><label>إلى سنة<input id="yearMax" type="number" min="1950" max="2027" placeholder="2026"></label></div>
-        <label>اللون (اختياري)<input id="filterColor" placeholder="أبيض، أسود..."></label>
-        <label>المستند<select id="filterDocument"><option value="">الكل</option><option>وارد</option><option>شهادة بحث</option></select></label>
-        <label>ولاية الترخيص<input id="filterLicenseState" placeholder="ولاية الترخيص"></label>
-        <div class="filter-actions"><button class="primary" type="submit">عرض النتائج</button><button class="quiet-btn" type="reset" id="resetFilters">مسح</button></div>
+        <label>نوع العرض
+          <select id="filterCategory"><option value="">كل الأنواع</option></select>
+        </label>
+        <label>الماركة
+          <select id="filterBrand"><option value="">كل الماركات</option></select>
+        </label>
+        <label>المدينة أو الولاية
+          <select id="filterState"><option value="">كل المناطق</option></select>
+        </label>
+        <label>سنة الصنع من
+          <input id="filterYear" type="number" min="1900" max="2100" placeholder="مثلاً 2018">
+        </label>
+        <div class="filter-actions">
+          <button class="primary" type="submit">عرض النتائج</button>
+          <button class="quiet-btn" type="reset">مسح</button>
+        </div>
       </form>
-      <div class="about-mini"><span class="dot"></span><div><strong>عن الملهلب</strong><p>مكان يجمع عروض السيارات في السودان، بصور واضحة وبيانات مفهومة وتواصل مباشر مع البائع.</p></div></div>
+      <div class="about-mini"><span class="dot"></span><div><strong>عن الملهلب</strong><p>عروض واضحة، بيانات مرتبة، وتواصل مباشر مع البائع.</p></div></div>
     </aside>
 
     <section class="feed">
       <section class="hero glass">
-        <div class="hero-content"><span class="pill">سوق السيارات السوداني</span><h1>مع الملهلب <span>حتركب حتركب</span></h1><p>الملهلب للعروض الملهلبة</p><button class="primary" id="sellBtn" hidden>＋ أضف إعلان سيارة</button></div>
-        <div class="hero-symbol" aria-hidden="true"><img class="hero-logo" src="assets/almalhalab-logo.svg" alt="شعار الملهلب"><span>ALMULAHLIB</span></div>
-      </section>
-      <div class="feed-title"><div><span class="section-kicker">مختارة بعناية</span><h2>أحدث عروض السيارات</h2></div><span id="count" class="count-chip"></span></div>
-      <div id="statusNote" class="notice" role="status">جاري الاتصال بقاعدة البيانات المشتركة…</div>
-      <section id="cars" aria-live="polite"></section>
-      <p id="empty" class="empty" hidden>ما لقينا سيارات مطابقة. جرّب تغيّر خيارات البحث.</p>
-      <section class="notify-cta glass" aria-labelledby="notifyHeading">
-        <div class="notify-cta-icon" aria-hidden="true">🔔</div>
-        <div class="notify-cta-copy">
-          <span class="section-kicker">خليك أول العارفين</span>
-          <h2 id="notifyHeading">ما لقيت العربية العايزها؟</h2>
-          <p>طيب سجّل دخول وفعّل الإشعارات، ووقت ما تتوفر بنديك خبر.</p>
-          <small id="notifyStatus">حدّد مواصفات السيارة التي تبحث عنها من الفلاتر، ثم سجّل الدخول وفعّل الإشعارات.</small>
+        <div class="hero-content">
+          <span class="pill">سوق العروض السوداني</span>
+          <h1>مع الملهلب <span>حتركب حتركب</span></h1>
+          <p>سيارات ومواتر وركشات وهواتف. اختار طلبك أو اسأل المساعد الذكي عن العرض المناسب.</p>
         </div>
-        <button id="notifyBtn" class="primary notify-cta-button" type="button">سجّل دخول وفعّل الإشعارات</button>
+        <div class="hero-symbol"><img class="hero-logo" src="/assets/almalhalab-logo.svg" alt="شعار الملهلب"><span>ALMULAHLIB</span></div>
       </section>
+
+      <section class="smart-search glass">
+        <div><span class="section-kicker">بحث بالمفهوم والوصف</span><h2>قول لينا داير شنو؟</h2></div>
+        <div class="smart-search-row">
+          <input id="smartQuery" type="search" placeholder="مثلاً: داير موتر اقتصادي وترخيصه ساري...">
+          <button id="smartSearchBtn" class="primary" type="button">بحث ذكي ✦</button>
+        </div>
+        <p id="smartSearchNote" class="muted-note">المساعد الذكي يحتاج تفعيل مفتاح Gemini السري قبل تشغيله.</p>
+      </section>
+
+      <section id="adminPanel" class="admin-panel glass" hidden>
+        <div class="admin-heading"><div><span class="section-kicker">إدارة الملهلب</span><h2>المسودات والعروض</h2></div><button id="newListingBtn" class="primary" type="button">＋ إضافة عرض</button></div>
+        <p class="muted-note">أي عرض جديد يُحفظ كمسودة. راجع البيانات والصور ثم انشره بنفسك.</p>
+      </section>
+
+      <div class="feed-title"><div><span class="section-kicker">المعروض حالياً</span><h2>أحدث العروض</h2></div><span id="count" class="count-chip">0 عرض</span></div>
+      <div id="statusNote" class="notice" role="status">جاري الاتصال بقاعدة البيانات...</div>
+      <section id="listings" aria-live="polite"></section>
+      <p id="empty" class="empty" hidden>ما لقينا عروض مطابقة. جرّب تغيّر البحث أو الفلاتر.</p>
     </section>
   </main>
 
@@ -169,56 +152,62 @@
         <label>البريد الإلكتروني<input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label>
         <label>كلمة المرور<input id="authPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="8 أحرف على الأقل"></label>
       </div>
-      <p class="dialog-hint" id="authHint">دخول آمن عبر Supabase. صلاحيات المدير تُحدد من قاعدة البيانات.</p>
-      <button class="google-btn" id="googleSignInBtn" type="button"><span aria-hidden="true">G</span> المتابعة باستخدام Google</button>
+      <p class="dialog-hint" id="authHint">دخول آمن. صلاحيات الإدارة تُمنح من قاعدة البيانات فقط.</p>
       <div class="form-actions"><button class="primary" id="authSubmit" type="submit">دخول</button><button class="quiet-btn" id="authToggleBtn" type="button">إنشاء حساب جديد</button></div>
     </form>
   </dialog>
 
-  <dialog id="carDialog" class="dialog glass wide-dialog">
-    <form id="carForm">
-      <div class="dialog-top"><div><span class="section-kicker">إدارة الإعلان</span><h2 id="formTitle">إضافة سيارة</h2></div><button type="button" class="close-btn" id="closeCarDialog" aria-label="إغلاق">×</button></div>
+  <dialog id="listingDialog" class="dialog glass wide-dialog">
+    <form id="listingForm">
+      <div class="dialog-top"><div><span class="section-kicker">إدارة الإعلان</span><h2 id="listingFormTitle">إضافة عرض جديد</h2></div><button type="button" class="close-btn" id="closeListingDialog" aria-label="إغلاق">×</button></div>
+      <input type="hidden" name="id" id="listingId">
       <div class="form-grid">
-        <label>الماركة *<input name="brand" required placeholder="Toyota"></label><label>الموديل *<input name="model" required placeholder="Corolla"></label>
-        <label>سنة التصنيع *<input name="year" type="number" required min="1950" max="2027" placeholder="2020"></label><label>السعر بالجنيه السوداني *<input name="price" type="number" required min="0" placeholder="25000000"></label>
-        <label>الولاية *<select name="state" required><option value="">اختر الولاية</option><option>الخرطوم</option><option>الجزيرة</option><option>نهر النيل</option><option>البحر الأحمر</option><option>كسلا</option><option>القضارف</option><option>سنار</option><option>النيل الأبيض</option><option>النيل الأزرق</option><option>الشمالية</option><option>شمال كردفان</option><option>جنوب كردفان</option><option>غرب كردفان</option><option>شمال دارفور</option><option>جنوب دارفور</option><option>غرب دارفور</option><option>وسط دارفور</option><option>شرق دارفور</option></select></label>
-        <label>نوع السيارة<input name="type" placeholder="سيدان / دفع رباعي"></label><label>اللون<input name="color" placeholder="أبيض"></label><label>ناقل الحركة<select name="transmission"><option>أوتوماتيك</option><option>عادي</option></select></label><label>الوقود<select name="fuel"><option>بنزين</option><option>ديزل</option><option>كهرباء</option><option>هجين</option></select></label>
-        <label>المستند<select name="document"><option>وارد</option><option>شهادة بحث</option></select></label><label>ولاية الترخيص<input name="licenseState" placeholder="الخرطوم"></label>
-        <label>رقم الهاتف للتواصل *<input name="phone" required type="tel" placeholder="2499xxxxxxxx"></label><label>رابط صورة السيارة (اختياري)<input name="image" type="url" placeholder="https://..."></label><label class="full-field">رفع صور السيارة (يمكن اختيار عدة صور، كل صورة حتى 8 ميغابايت)<input id="imageFiles" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif"></label>
-        <label class="full-field">رابط فيديو (اختياري)<input name="video" type="url" placeholder="رابط الفيديو"></label>
-        <label class="full-field">وصف إضافي<textarea name="extra" rows="3" placeholder="الحالة، الممشى، التأمين، تفاصيل المعاينة..."></textarea></label>
+        <label>نوع العرض *<select name="category" required><option value="">اختر النوع</option><option value="cars">سيارة</option><option value="motorcycles">موتر</option><option value="rickshaws">ركشة / تكتك</option><option value="phones">هاتف</option><option value="other">أخرى</option></select></label>
+        <label>النوع أو الفئة<input name="vehicle_type" placeholder="مثلاً: سيدان، هوجن، سامسونج"></label>
+        <label>الماركة<input name="brand" placeholder="Toyota / Honda / Samsung"></label>
+        <label>الموديل<input name="model" placeholder="اسم الموديل"></label>
+        <label>سنة الصنع<input name="year" type="number" min="1900" max="2100" placeholder="2022"></label>
+        <label>المدينة<input name="city" placeholder="بورتسودان"></label>
+        <label>الولاية<input name="state" placeholder="البحر الأحمر"></label>
+        <label>الحالة<input name="condition" placeholder="نظيف، مستعمل، أخو الجديد..."></label>
+        <label>اللون<input name="color" placeholder="أبيض"></label>
+        <label>القير<input name="transmission" placeholder="عادي / أوتوماتيك"></label>
+        <label>الوقود<input name="fuel" placeholder="بنزين / ديزل / كهرباء"></label>
+        <label>المستند<input name="document_type" placeholder="شهادة بحث / وارد"></label>
+        <label>حالة الترخيص<input name="license_state" placeholder="ساري حتى ..."></label>
+        <label class="full-field">رقم واتساب / هاتف المالك *<input name="owner_phone" type="tel" required placeholder="249... أو 09..."></label><label class="full-field">أرقام إضافية (افصل بينها بفاصلة)<input name="additional_phones" type="text" placeholder="رقم إضافي، رقم إضافي"></label>
+        <label class="full-field">وصف الإعلان *<textarea name="description" rows="4" required placeholder="اكتب تفاصيل العرض كما وصلت من المالك..."></textarea></label>
+        <label class="full-field">صور العرض (اختيار عدة صور)<input id="imageFiles" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif"></label>
+        <div id="imagePreview" class="image-preview full-field"></div>
+        <label class="full-field">رابط فيديو اختياري<input name="video_url" type="url" placeholder="https://..."></label>
+        <label class="full-field">ملاحظات داخلية (لا تظهر للناس)<textarea name="internal_notes" rows="2" placeholder="ملاحظات فريق الملهلب..."></textarea></label>
       </div>
-      <label class="check-row"><input name="sold" type="checkbox"> تم بيع السيارة</label>
-      <div class="form-actions"><button class="primary" type="submit">حفظ الإعلان</button><button class="quiet-btn" type="button" id="cancelCar">إلغاء</button></div>
-      <p class="dialog-hint">الحفظ يتم في قاعدة البيانات المشتركة. يمكنك إضافة عدة صور للإعلان الواحد. رفع الصور يتطلب إعداد مساحة car-images في Supabase.</p>
+      <div class="form-actions"><button class="primary" type="submit">حفظ كمسودة</button><button class="quiet-btn" type="button" id="cancelListing">إلغاء</button></div>
+      <p class="dialog-hint">رقم المالك والملاحظات الداخلية محفوظة في جدول خاص ولا تظهر في الإعلان العام. النشر يتم يدوياً من لوحة الإدارة.</p>
     </form>
   </dialog>
 
-    <section class="install-cta glass" id="installCta" hidden aria-label="تثبيت تطبيق الملهلب">
+  <section class="install-cta glass" id="installCta" hidden aria-label="تثبيت تطبيق الملهلب">
     <img class="install-cta-logo" src="/assets/almalhalab-logo.svg" alt="">
-    <div class="install-cta-copy">
-      <span class="section-kicker">تطبيق الملهلب</span>
-      <h2>خلّي الملهلب قريب منك</h2>
-      <p>ثبّت التطبيق على هاتفك وافتح سوق السيارات مباشرة من الشاشة الرئيسية.</p>
-      <small id="installHelp">تثبيت سريع، ويظل متصلاً بنفس حسابك وعروض الموقع.</small>
-    </div>
+    <div class="install-cta-copy"><span class="section-kicker">تطبيق الملهلب</span><h2>خلّي الملهلب قريب منك</h2><p>ثبّت الموقع على هاتفك وافتحه مباشرة من الشاشة الرئيسية.</p><small id="installHelp">تثبيت سريع.</small></div>
     <button class="primary" id="installAppBtn" type="button">تثبيت التطبيق</button>
   </section>
 
   <nav class="app-bottom-nav" aria-label="التنقل الرئيسي">
-    <button type="button" data-app-nav="home" aria-label="الرئيسية"><span>⌂</span><small>الرئيسية</small></button>
-    <button type="button" data-app-nav="search" aria-label="البحث"><span>⌕</span><small>بحث</small></button>
-    <button type="button" data-app-nav="filters" aria-label="التصفية"><span>☷</span><small>تصفية</small></button>
-    <button type="button" data-app-nav="account" aria-label="الحساب"><span>♙</span><small>الحساب</small></button>
+    <button type="button" data-app-nav="home"><span>⌂</span><small>الرئيسية</small></button>
+    <button type="button" data-app-nav="search"><span>⌕</span><small>بحث</small></button>
+    <button type="button" data-app-nav="filters"><span>☷</span><small>تصفية</small></button>
+    <button type="button" data-app-nav="account"><span>♙</span><small>الحساب</small></button>
   </nav>
 
-  <footer id="marketFooter" class="market-footer"><img class="footer-logo" src="assets/almalhalab-logo.svg" alt="" width="28" height="28"><strong>الملهلب</strong> · سوق السيارات السوداني <span>© <span id="yearNow"></span></span></footer>
+  <footer id="marketFooter" class="market-footer"><img class="footer-logo" src="/assets/almalhalab-logo.svg" alt="" width="28" height="28"><strong>الملهلب</strong> · سوق العروض السوداني <span>© <span id="yearNow"></span></span></footer>
   <div id="toast" class="toast" role="status" hidden></div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="app.js"></script>
-  <script src="pwa.js"></script>
-  <script src="home.js"></script>
+  <script src="/supabase-config.js"></script>
+  <script src="/app.js"></script>
+  <script src="/pwa.js"></script>
+  <script src="/home.js"></script>
   <script>document.getElementById("homeYear").textContent = new Date().getFullYear();</script>
 </body>
 </html>
