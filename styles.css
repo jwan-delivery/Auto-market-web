@@ -422,3 +422,76 @@ body.menu-open .drawer-nav-item:nth-child(3){animation-delay:.115s}
   }
   .motion-ready{opacity:1;transform:none}
 }
+
+
+/* Readability upgrade: larger, calmer Arabic typography across public pages and admin UI. */
+html{font-size:17px}
+body{font-size:17px;line-height:1.85}
+body,button,input,select,textarea{font-family:"Noto Sans Arabic",system-ui,sans-serif}
+p{line-height:1.95}
+h1{line-height:1.4}
+h2{font-size:25px;line-height:1.45}
+h3{line-height:1.5}
+.topbar .brand-copy strong{font-size:22px}
+.topbar .brand-copy small{font-size:14px}
+.drawer-heading strong{font-size:21px}
+.drawer-nav-item{font-size:18px;min-height:56px;line-height:1.6}
+.drawer-nav-item span{font-size:23px}
+.drawer-credit,.market-footer,.home-footer{font-size:14px;line-height:1.8}
+.home-eyebrow,.section-kicker,.pill{font-size:15px}
+.home-welcome-copy h1{font-size:clamp(27px,5.4vw,36px);line-height:1.5}
+.home-welcome-copy p{font-size:17px;line-height:1.9}
+.service-card{min-height:120px;padding:21px 20px}
+.service-card-copy strong{font-size:23px;line-height:1.5}
+.service-card-copy small{font-size:16px;line-height:1.8}
+.service-arrow{font-size:30px}
+.coming-soon{font-size:14px}
+.service-info-card h1,.service-info-page h1{font-size:29px;line-height:1.5}
+.service-info-card p,.service-info-page p{font-size:17px;line-height:2}
+.service-info-card,.service-detail-panel{font-size:17px;line-height:1.9}
+.service-request-toggle,.service-request-panel form button{font-size:17px;min-height:54px}
+.service-request-panel>p,.service-request-panel form label{font-size:16px;line-height:1.8}
+.service-request-panel form select{font-size:16px;min-height:52px}
+.price-row>strong{font-size:17px;line-height:1.6}
+.price-current{font-size:20px}
+.price-old{font-size:14px}
+#marketPage .feed-title h2{font-size:27px}
+#marketPage .feed-title,.count-chip,.notice{font-size:15px;line-height:1.8}
+.listing-card-body h3{font-size:23px;line-height:1.5}
+.listing-card-body{font-size:17px;line-height:1.9}
+.listing-meta span{font-size:14px;padding:7px 10px}
+.listing-description{font-size:17px;line-height:2}
+.listing-actions button,.listing-admin-actions button{font-size:15px;min-height:43px;padding:10px 13px}
+.listing-status{font-size:14px}
+.filters label,.form-grid label,.auth-fields label{font-size:15px;line-height:1.7}
+.filters input,.filters select,.form-grid input,.form-grid select,.form-grid textarea,.auth-fields input{font-size:16px;min-height:48px;padding:12px 13px}
+.primary,.quiet-btn,.login-btn{font-size:16px;min-height:46px;line-height:1.5}
+.dialog{font-size:17px;line-height:1.9}
+.dialog-hint{font-size:15px;line-height:1.9}
+.check-row{font-size:16px}
+.form-grid{row-gap:16px}
+#marketPage .side-panel{font-size:16px}
+#marketPage .side-panel h2{font-size:23px}
+#marketPage .side-panel .filters label{font-size:16px}
+#marketPage .side-panel .filters input,#marketPage .side-panel .filters select{font-size:16px}
+@media(max-width:650px){
+  html{font-size:16px}
+  body{font-size:16px;line-height:1.9}
+  .topbar .brand-copy strong{font-size:21px}
+  .drawer-nav-item{font-size:17px;min-height:54px}
+  .home-welcome-copy h1{font-size:27px}
+  .home-welcome-copy p{font-size:16px}
+  .service-card{min-height:112px;padding:17px 15px;gap:13px}
+  .service-card-copy strong{font-size:21px}
+  .service-card-copy small{font-size:15px}
+  .service-info-card h1,.service-info-page h1{font-size:26px}
+  #marketPage .feed-title h2{font-size:24px}
+  .listing-card-body h3{font-size:21px}
+  .listing-description{font-size:16px}
+  .listing-meta span{font-size:13px}
+  .listing-actions button,.listing-admin-actions button{font-size:14px}
+  .filters label,.form-grid label,.auth-fields label{font-size:15px}
+  .filters input,.filters select,.form-grid input,.form-grid select,.form-grid textarea,.auth-fields input{font-size:16px}
+  .market-footer,.home-footer,.drawer-credit{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
