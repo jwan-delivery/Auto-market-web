@@ -26,6 +26,7 @@
 </head>
 <body>
   <header class="topbar simple-topbar">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sidePanel">☰</button>
     <a class="brand" href="/" aria-label="الملهلب - الرئيسية" data-go-home>
       <img class="brand-logo" src="/assets/almalhalab-logo.svg" alt="" width="48" height="48">
       <span class="brand-copy"><strong>الملهلب</strong><small>للعروض الملهلبة</small></span>
@@ -36,6 +37,7 @@
       <button class="login-btn" id="loginBtn" type="button">إدارة</button>
     </div>
   </header>
+  <button id="menuBackdrop" class="menu-backdrop" type="button" aria-label="إغلاق القائمة" tabindex="-1"></button>
 
   <main id="homePage" class="home-page" hidden>
     <section class="home-welcome">
@@ -90,7 +92,8 @@
 
   <main id="marketPage" class="layout">
     <button type="button" class="back-home-btn market-back-btn" data-go-home>← الخدمات</button>
-    <aside class="side-panel glass">
+    <aside class="side-panel glass" id="sidePanel" aria-label="القائمة والتصفية">
+      <div class="drawer-heading"><strong>القائمة</strong><button id="closeMenu" class="drawer-close" type="button" aria-label="إغلاق">×</button></div>
       <div class="section-kicker">تصفية العروض</div>
       <h2>فتّش عن طلبك</h2>
       <form id="filters" class="filters">
@@ -124,15 +127,6 @@
         <div class="hero-symbol"><img class="hero-logo" src="/assets/almalhalab-logo.svg" alt="شعار الملهلب"><span>ALMULAHLIB</span></div>
       </section>
 
-      <section class="smart-search glass">
-        <div><span class="section-kicker">بحث بالمفهوم والوصف</span><h2>قول لينا داير شنو؟</h2></div>
-        <div class="smart-search-row">
-          <input id="smartQuery" type="search" placeholder="مثلاً: داير موتر اقتصادي وترخيصه ساري...">
-          <button id="smartSearchBtn" class="primary" type="button">بحث ذكي ✦</button>
-        </div>
-        <p id="smartSearchNote" class="muted-note">المساعد الذكي يحتاج تفعيل مفتاح Gemini السري قبل تشغيله.</p>
-      </section>
-
       <section id="adminPanel" class="admin-panel glass" hidden>
         <div class="admin-heading"><div><span class="section-kicker">إدارة الملهلب</span><h2>المسودات والعروض</h2></div><button id="newListingBtn" class="primary" type="button">＋ إضافة عرض</button></div>
         <p class="muted-note">أي عرض جديد يُحفظ كمسودة. راجع البيانات والصور ثم انشره بنفسك.</p>
@@ -142,6 +136,14 @@
       <div id="statusNote" class="notice" role="status">جاري الاتصال بقاعدة البيانات...</div>
       <section id="listings" aria-live="polite"></section>
       <p id="empty" class="empty" hidden>ما لقينا عروض مطابقة. جرّب تغيّر البحث أو الفلاتر.</p>
+      <section class="smart-search glass">
+        <div><span class="section-kicker">بحث بالمفهوم والوصف</span><h2>قول لينا داير شنو؟</h2></div>
+        <div class="smart-search-row">
+          <input id="smartQuery" type="search" placeholder="مثلاً: داير موتر اقتصادي وترخيصه ساري...">
+          <button id="smartSearchBtn" class="primary" type="button">بحث ذكي ✦</button>
+        </div>
+        <p id="smartSearchNote" class="muted-note">اكتب وصف العرض العايزو، والمساعد بفتش ليك بين العروض المنشورة.</p>
+      </section>
     </section>
   </main>
 
