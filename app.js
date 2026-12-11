@@ -245,6 +245,7 @@
         .then(({data,error}) => {
           if (!error && data && STATE.editing && STATE.editing.id === item.id) {
             form.elements.owner_phone.value = data.owner_phone || "";
+            form.elements.additional_phones.value = Array.isArray(data.additional_phones) ? data.additional_phones.join(", ") : "";
             form.elements.internal_notes.value = data.internal_notes || "";
           }
         });
@@ -315,7 +316,7 @@
       const contact = await db.from("listing_contacts").upsert({
         listing_id:result.data.id,
         owner_phone:String(values.owner_phone).trim(),
-        additional_phones:[],
+        additional_phones:String(values.additional_phones || "").split(",").map(value => value.trim()).filter(Boolean).slice(0,5),
         internal_notes:values.internal_notes || null,
         updated_at:new Date().toISOString()
       },{onConflict:"listing_id"});
