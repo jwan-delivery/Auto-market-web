@@ -37,7 +37,7 @@
     toggle?.setAttribute("aria-label", "إغلاق القائمة");
   }
 
-  window.AlmalhalabNavigation = { goHome, openMarket: openCars, openFilters };
+  window.AlmalhalabNavigation = { goHome, openMarket: openCars, openFilters, openService: openInfo };
 
   function openInfo(kind) {
     const pages = {
@@ -99,7 +99,10 @@
     button.addEventListener("click", goHome);
   });
 
-  // Start at the service home screen; /admin remains on the marketplace for authentication.
-  if (window.location.pathname === "/admin" || window.location.pathname === "/admin/") openCars();
-  else goHome();
+  // The offers feed is the homepage; the hamburger is the only section navigation.
+  document.getElementById("menuToggle")?.addEventListener("click", () => {
+    if (!servicePage.hidden) openCars();
+  });
+  openCars();
+  homeFooter.hidden = true;
 })();
