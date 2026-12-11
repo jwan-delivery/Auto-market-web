@@ -275,3 +275,43 @@ body.market-active #marketPage{display:block!important}
 body.market-active .search-wrap,body.market-active .app-bottom-nav{display:none!important}
 body.market-active #marketFooter{display:flex!important}
 @media(max-width:650px){body{padding-bottom:0!important}}
+
+
+/* Simplified Almalhalab navigation and menu */
+#menuToggle{display:grid!important}
+.search-wrap,.app-bottom-nav,.home-page,.home-footer,.hero,.smart-search{display:none!important}
+body:not(.market-active) #marketPage{display:block!important}
+body.service-active #marketPage .feed{display:none!important}
+body.service-active .service-info-page{display:block!important}
+.service-info-page{width:min(760px,calc(100% - 24px));margin:24px auto 40px}
+.service-info-card{background:var(--solid);color:var(--text);border-color:var(--line)}
+.service-info-card .home-eyebrow,.service-info-card p{color:var(--muted)}
+#marketPage .side-panel{display:block}
+.drawer-nav{display:grid;gap:8px;margin:0 0 18px}
+.drawer-nav-item{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:11px 14px;border:1px solid var(--line);border-radius:13px;background:var(--solid);color:var(--text);text-align:right;font:inherit;font-weight:800;cursor:pointer}
+.drawer-nav-item span{font-size:20px}
+.drawer-nav-item.is-active{background:var(--text);color:var(--solid);border-color:var(--text)}
+.drawer-divider{height:1px;background:var(--line);margin:16px 0}
+.drawer-credit{display:block;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);text-align:center;text-decoration:none;font-size:12px;font-weight:800}
+.drawer-credit:hover,#marketFooter a:hover{color:var(--text);text-decoration:underline}
+.filters{gap:12px}
+.filters label{display:grid;gap:7px}
+.filters select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--solid);color:var(--text);font:inherit}
+.market-footer{display:flex;justify-content:center;align-items:center;margin:22px auto 0;padding:18px 12px 28px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.market-footer a{color:var(--text);font-weight:850;text-decoration:none}
+#marketPage .feed{max-width:980px}
+#marketPage .feed-title{margin-top:12px}
+#statusNote{display:none!important}
+@media(max-width:620px){
+  .topbar{position:sticky!important;top:0;z-index:55;padding:9px 12px!important}
+  .service-info-page{margin-top:16px}
+  .service-info-card{padding:24px 16px}
+  .drawer-nav-item{min-height:48px}
+  .market-footer{margin-top:18px;padding-bottom:24px}
+}
+.price-list{display:grid;gap:9px}
+.price-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 12px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--solid)}
+.price-row>strong{font-size:14px}
+.price-current{font-size:17px;font-weight:900;white-space:nowrap}
+.price-current small{font-size:11px;font-weight:600;color:var(--muted)}
+.price-old{grid-column:1/-1;font-size:11px;color:var(--muted)}
