@@ -431,17 +431,31 @@
   }
 
   function setMenuOpen(open) {
-    document.body.classList.toggle("menu-open", Boolean(open));
-    $("menuToggle").setAttribute("aria-expanded", open ? "true" : "false");
-    $("menuToggle").setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
+    const isOpen = Boolean(open);
+    document.body.classList.toggle("menu-open", isOpen);
+    const toggle = $("menuToggle");
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      toggle.setAttribute("aria-label", isOpen ? "إغلاق القائمة" : "فتح القائمة");
+    }
   }
-  $("menuToggle").addEventListener("click",() => setMenuOpen(!document.body.classList.contains("menu-open")));
-  $("closeMenu").addEventListener("click",() => setMenuOpen(false));
-  $("menuBackdrop").addEventListener("click",() => setMenuOpen(false));
-  document.addEventListener("keydown",event => { if (event.key === "Escape") setMenuOpen(false); });
-  $("sidePanel").querySelectorAll("button").forEach(button => button.addEventListener("click",event => {
-    if (event.target.closest("button") && event.target.id !== "closeMenu") setMenuOpen(false);
-  }));
+
+  // Delegate drawer controls so they keep working after page/UI updates.
+  document.addEventListener("click", event => {
+    if (event.target.closest("#menuToggle")) {
+      setMenuOpen(!document.body.classList.contains("menu-open"));
+      return;
+    }
+    if (event.target.closest("#closeMenu") || event.target.closest("#menuBackdrop")) {
+      setMenuOpen(false);
+      return;
+    }
+    const panelButton = event.target.closest("#sidePanel button");
+    if (panelButton && panelButton.id !== "closeMenu") setMenuOpen(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") setMenuOpen(false);
+  });
 
   $("search").addEventListener("input",() => { STATE.filterResults = null; render(); });
   $("filters").addEventListener("submit",event => { event.preventDefault(); STATE.filterResults = null; render(); });
