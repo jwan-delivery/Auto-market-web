@@ -298,7 +298,7 @@ body.service-active .service-info-page{display:block!important}
 .filters label{display:grid;gap:7px}
 .filters select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--solid);color:var(--text);font:inherit}
 .market-footer{display:flex;justify-content:center;align-items:center;margin:22px auto 0;padding:18px 12px 28px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-.market-footer a{color:var(--text);font-weight:850;text-decoration:none}
+.market-footer a{color:#0066cc;font-weight:850;text-decoration-line:underline;text-decoration-color:#e32636;text-decoration-thickness:2px;text-underline-offset:4px}
 #marketPage .feed{max-width:980px}
 #marketPage .feed-title{margin-top:12px}
 #statusNote{display:none!important}
