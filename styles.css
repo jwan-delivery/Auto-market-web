@@ -315,3 +315,11 @@ body.service-active .service-info-page{display:block!important}
 .price-current{font-size:17px;font-weight:900;white-space:nowrap}
 .price-current small{font-size:11px;font-weight:600;color:var(--muted)}
 .price-old{grid-column:1/-1;font-size:11px;color:var(--muted)}
+
+
+/* Insurance and licensing WhatsApp request form */
+.service-request-panel form{display:grid;gap:9px;margin-top:12px}
+.service-request-panel form label{font-size:13px;font-weight:800;color:var(--text,#222)}
+.service-request-panel form select{width:100%;min-height:47px;padding:10px 13px;border:1px solid #dedbd2;border-radius:12px;background:#fff;color:#222;font:inherit;text-align:right}
+.service-request-panel form button{width:100%;min-height:47px;margin-top:5px;border:0;border-radius:12px;font:inherit;font-weight:850;cursor:pointer}
+.service-request-panel>p{font-size:13px;line-height:1.8;color:#666;margin:0}
