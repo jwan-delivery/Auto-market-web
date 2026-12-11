@@ -34,6 +34,11 @@
         ["ركشة", "750"],
         ["تكتك", "700"]
       ],
+      renewalRows: [
+        ["موتر", "580"],
+        ["ركشة", "680"],
+        ["تكتك", "650"]
+      ],
       note: "الرسوم الموضحة خاصة بولاية البحر الأحمر. رسوم الترخيص تختلف من ولاية إلى أخرى، وبالنسبة لبقية أنواع المركبات أو الولايات أرسل استفسارك عبر واتساب."
     }
   };
@@ -148,10 +153,13 @@
       warning +
       buildRequestForm(kind) +
       '<section class="service-detail-panel"><h2>' + page.heading + '</h2><div class="price-list">' +
-      page.rows.map(row =>
+      '<h3>الترخيص الجديد</h3>' + page.rows.map(row =>
         '<div class="price-row"><strong>' + row[0] + '</strong><span class="price-current">' + row[1] + ' <small>جنيه</small></span>' +
         (row[2] ? '<span class="price-old">السعر السابق: ' + row[2] + ' جنيه</span>' : '') + '</div>'
       ).join("") +
+      (page.renewalRows ? '<h3>تجديد الترخيص</h3>' + page.renewalRows.map(row =>
+        '<div class="price-row"><strong>' + row[0] + '</strong><span class="price-current">' + row[1] + ' <small>جنيه</small></span></div>'
+      ).join("") : '') +
       '</div></section>' + contact +
       '<p class="service-disclaimer">' + page.note + '</p>' +
       '<button type="button" class="primary" data-show-offers>العودة للعروض</button>';
