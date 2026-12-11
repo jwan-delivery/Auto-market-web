@@ -5,6 +5,8 @@
   const $ = id => document.getElementById(id);
   const cfg = window.SUPABASE_CONFIG || {};
   const ready = Boolean(cfg.url && cfg.anonKey && window.supabase);
+  const ADMIN_ROUTE = /^\/admin\/?$/.test(window.location.pathname);
+  const adminMode = () => ADMIN_ROUTE && STATE.isAdmin;
   const db = ready ? window.supabase.createClient(cfg.url, cfg.anonKey) : null;
 
   const CATEGORY_LABELS = {
@@ -75,7 +77,7 @@
 
   function filteredListings() {
     const f = currentFilters();
-    const source = STATE.filterResults || (STATE.isAdmin ? STATE.listings : publicListings());
+    const source = STATE.filterResults || (adminMode() ? STATE.listings : publicListings());
     return source.filter(item => {
       const text = [
         item.listing_number, item.category, item.vehicle_type, item.brand, item.model,
@@ -138,7 +140,7 @@
         item.transmission && "القير: " + item.transmission,
         item.fuel && "الوقود: " + item.fuel
       ].filter(Boolean);
-      const adminActions = STATE.isAdmin
+      const adminActions = adminMode()
         ? '<div class="listing-admin-actions"><span class="listing-status status-' + escapeHtml(item.status) + '">' + escapeHtml(statusLabel(item.status)) + '</span>' +
           '<button type="button" data-action="edit" data-id="' + escapeHtml(item.id) + '">تعديل</button>' +
           (item.status === "published" ? '<button type="button" data-action="hide" data-id="' + escapeHtml(item.id) + '">إخفاء</button><button type="button" data-action="sold" data-id="' + escapeHtml(item.id) + '">تم البيع</button>' :
@@ -174,9 +176,8 @@
   }
 
   function updateAuthUi() {
-    $("loginBtn").textContent = STATE.currentUser ? "خروج" : "إدارة";
-    $("adminPanel").hidden = !STATE.isAdmin;
-    if (STATE.isAdmin) status("دخلت لوحة الإدارة. العروض الجديدة تُحفظ كمسودات ولا تُنشر إلا بعد مراجعتك.");
+    $("adminPanel").hidden = !adminMode();
+    if (adminMode()) status("دخلت لوحة الإدارة. العروض الجديدة تُحفظ كمسودات ولا تُنشر إلا بعد مراجعتك.");
   }
 
   async function refreshListings() {
@@ -189,7 +190,7 @@
     STATE.loading = true;
     status("جاري تحميل العروض...");
     let query = db.from("listings").select("*").order("created_at", {ascending:false});
-    if (!STATE.isAdmin) query = query.in("status", ["published","sold"]);
+    if (!adminMode()) query = query.in("status", ["published","sold"]);
     const {data,error} = await query;
     STATE.loading = false;
     if (error) {
@@ -202,7 +203,7 @@
     STATE.filterResults = null;
     updateFilters();
     render();
-    status(STATE.isAdmin ? "متصل بقاعدة الملهلب. يمكنك مراجعة المسودات وإدارة النشر." : "متصل بقاعدة الملهلب. العروض المنشورة ظاهرة للجميع.");
+    status(adminMode() ? "متصل بقاعدة الملهلب. يمكنك مراجعة المسودات وإدارة النشر." : "متصل بقاعدة الملهلب. العروض المنشورة ظاهرة للجميع.");
     updateAuthUi();
   }
 
@@ -218,15 +219,15 @@
   }
 
   function updateAuthMode() {
-    const signup = $("authForm").dataset.mode === "signup";
+    const signup = false;
     $("authTitle").textContent = signup ? "إنشاء حساب" : "دخول الحساب";
     $("authSubmit").textContent = signup ? "إنشاء الحساب" : "دخول";
-    $("authToggleBtn").textContent = signup ? "عندي حساب — دخول" : "إنشاء حساب جديد";
-    $("authHint").textContent = signup ? "الحساب الجديد يبدأ كمستخدم عادي. صلاحيات الإدارة لا تُمنح تلقائياً." : "دخول آمن عبر حساب الملهلب.";
+
+    $("authHint").textContent = "الدخول مخصص لمدير الملهلب عبر هذا المسار فقط.";
   }
 
   function showListingDialog(item) {
-    if (!STATE.isAdmin) {
+    if (!adminMode()) {
       toast("إضافة وإدارة العروض متاحة لمدير الملهلب فقط.");
       return;
     }
@@ -272,7 +273,7 @@
 
   async function saveListing(event) {
     event.preventDefault();
-    if (!STATE.isAdmin || !db || !STATE.currentUser) return toast("يلزم تسجيل الدخول بحساب المدير.");
+    if (!adminMode() || !db || !STATE.currentUser) return toast("يلزم تسجيل الدخول بحساب المدير.");
     const form = $("listingForm");
     const data = new FormData(form);
     const values = Object.fromEntries(data.entries());
@@ -333,7 +334,7 @@
   }
 
   async function setListingStatus(item,statusValue) {
-    if (!STATE.isAdmin || !item) return;
+    if (!adminMode() || !item) return;
     const update = {status:statusValue,updated_at:new Date().toISOString()};
     if (statusValue === "published") update.published_at = new Date().toISOString();
     const {error} = await db.from("listings").update(update).eq("id",item.id);
@@ -453,10 +454,6 @@
   $("closeListingDialog").addEventListener("click",() => $("listingDialog").close());
   $("cancelListing").addEventListener("click",() => $("listingDialog").close());
   $("closeAuthDialog").addEventListener("click",() => $("authDialog").close());
-  $("authToggleBtn").addEventListener("click",() => {
-    $("authForm").dataset.mode = $("authForm").dataset.mode === "signup" ? "signin" : "signup";
-    updateAuthMode();
-  });
   $("authForm").addEventListener("submit",async event => {
     event.preventDefault();
     if (!db) return toast("إعداد Supabase غير مكتمل.");
@@ -465,41 +462,20 @@
     const signup = $("authForm").dataset.mode === "signup";
     $("authSubmit").disabled = true;
     try {
-      const result = signup
-        ? await db.auth.signUp({email,password,options:{data:{display_name:email.split("@")[0]},emailRedirectTo:window.location.origin}})
-        : await db.auth.signInWithPassword({email,password});
+      const result = await db.auth.signInWithPassword({email,password});
       if (result.error) throw result.error;
-      if (signup && !result.data.session) {
-        $("authDialog").close();
-        toast("تم إنشاء الحساب. راجع بريدك لتأكيده ثم سجّل الدخول.");
+      $("authDialog").close();
+      await applySession(result.data.session);
+      if (ADMIN_ROUTE && !STATE.isAdmin) {
+        toast("الحساب ده ما عنده صلاحية إدارة الملهلب.");
+        $("authDialog").showModal();
       } else {
-        $("authDialog").close();
-        await applySession(result.data.session);
-        toast(STATE.isAdmin ? "مرحباً بك في إدارة الملهلب." : "تم تسجيل الدخول.");
+        toast(adminMode() ? "مرحباً بك في إدارة الملهلب." : "تم تسجيل الدخول.");
       }
     } catch (error) {
       toast("تعذر إكمال الدخول: " + error.message);
     } finally {
       $("authSubmit").disabled = false;
-    }
-  });
-
-  $("loginBtn").addEventListener("click",async () => {
-    if (!db) return toast("الاتصال بقاعدة البيانات غير مهيأ.");
-    if (!STATE.currentUser) {
-      $("authForm").dataset.mode = "signin";
-      updateAuthMode();
-      showAuth();
-      return;
-    }
-    const {error} = await db.auth.signOut();
-    if (error) toast("تعذر تسجيل الخروج: " + error.message);
-    else {
-      STATE.currentUser = null;
-      STATE.isAdmin = false;
-      await refreshListings();
-      updateAuthUi();
-      toast("تم تسجيل الخروج.");
     }
   });
 
@@ -553,7 +529,15 @@
     db.auth.onAuthStateChange((_event,session) => setTimeout(() => { void applySession(session); },0));
     db.auth.getSession().then(({data,error}) => {
       if (error) status("تعذر قراءة جلسة الدخول: " + error.message);
-      else void applySession(data.session);
+      else {
+        void applySession(data.session).then(() => {
+          if (ADMIN_ROUTE && !STATE.isAdmin) {
+            $("authForm").dataset.mode = "signin";
+            updateAuthMode();
+            showAuth();
+          }
+        });
+      }
     }).catch(error => status("تعذر الاتصال: " + error.message));
   }
 })();
