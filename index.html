@@ -7,13 +7,13 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="icon" type="image/jpeg" href="/1796034860007.jpg">
   <link rel="canonical" href="https://almalhalab.vercel.app/">
-  <title>الملهلب | سوق العروض السوداني</title>
-  <meta name="description" content="الملهلب للعروض الملهلبة: سوق سوداني للسيارات والمواتر والركشات والهواتف، مع تواصل مباشر وخدمات الملهلب.">
+  <title>الملهلب | العروض</title>
+  <meta name="description" content="تصفح عروض الملهلب واختر من القوائم، وتابع أسعار التأمين والترخيص.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_SD">
   <meta property="og:site_name" content="الملهلب">
   <meta property="og:title" content="الملهلب | للعروض الملهلبة">
-  <meta property="og:description" content="الملهلب.. أمّن، رخّص، وسوق وإنت مطمئن. تصفح العروض وتواصل مع الملهلب.">
+  <meta property="og:description" content="تصفح عروض الملهلب وأسعار التأمين والترخيص.">
   <meta property="og:url" content="https://almalhalab.vercel.app/">
   <meta property="og:image" content="https://almalhalab.vercel.app/1796034860007.jpg">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -34,7 +34,6 @@
       <img class="brand-logo" src="/1796034860007.jpg" alt="" width="48" height="48">
       <span class="brand-copy"><strong>الملهلب</strong><small>للعروض الملهلبة</small></span>
     </a>
-    <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="ابحث عن عرض..." aria-label="بحث"></label>
     <div class="head-actions">
       <button class="icon-btn" id="themeBtn" type="button" aria-label="تغيير المظهر">◐</button>
     </div>
@@ -96,8 +95,14 @@
     <button type="button" class="back-home-btn market-back-btn" data-go-home>← الخدمات</button>
     <aside class="side-panel glass" id="sidePanel" aria-label="القائمة والتصفية">
       <div class="drawer-heading"><strong>القائمة</strong><button id="closeMenu" class="drawer-close" type="button" aria-label="إغلاق">×</button></div>
-      <div class="section-kicker">تصفية العروض</div>
-      <h2>فتّش عن طلبك</h2>
+      <nav class="drawer-nav" aria-label="أقسام الملهلب">
+        <button type="button" data-menu-page="offers" aria-current="page">🚘 العروض</button>
+        <button type="button" data-menu-page="insurance">🛡️ أسعار التأمين</button>
+        <button type="button" data-menu-page="licensing">📄 أسعار الترخيص</button>
+      </nav>
+      <a class="drawer-credit" href="https://mus3b-co.github.io/" target="_blank" rel="noopener">Developed by Mus3p co</a>
+      <div class="section-kicker">اختيار العروض</div>
+      <h2>اختار من القوائم</h2>
       <form id="filters" class="filters">
         <label>نوع العرض
           <select id="filterCategory"><option value="">كل الأنواع</option></select>
@@ -107,9 +112,6 @@
         </label>
         <label>المدينة أو الولاية
           <select id="filterState"><option value="">كل المناطق</option></select>
-        </label>
-        <label>سنة الصنع من
-          <input id="filterYear" type="number" min="1900" max="2100" placeholder="مثلاً 2018">
         </label>
         <div class="filter-actions">
           <button class="primary" type="submit">عرض النتائج</button>
@@ -122,7 +124,7 @@
     <section class="feed">
       <section class="hero glass">
         <div class="hero-content">
-          <span class="pill">سوق العروض السوداني</span>
+          
           <h1>الملهلب.. <span>أمّن، رخّص، وسوق وإنت مطمئن</span></h1>
           <p>سيارات ومواتر وركشات وهواتف. اختار العرض أو اشتري عبر واتساب الملهلب.</p>
         </div>
@@ -137,15 +139,7 @@
       <div class="feed-title"><div><span class="section-kicker">المعروض حالياً</span><h2>أحدث العروض</h2></div><span id="count" class="count-chip">0 عرض</span></div>
       <div id="statusNote" class="notice" role="status">جاري الاتصال بقاعدة البيانات...</div>
       <section id="listings" aria-live="polite"></section>
-      <p id="empty" class="empty" hidden>ما لقينا عروض مطابقة. جرّب تغيّر البحث أو الفلاتر.</p>
-      <section class="smart-search glass">
-        <div><span class="section-kicker">بحث بالمفهوم والوصف</span><h2>قول لينا داير شنو؟</h2></div>
-        <div class="smart-search-row">
-          <input id="smartQuery" type="search" placeholder="مثلاً: داير موتر اقتصادي وترخيصه ساري...">
-          <button id="smartSearchBtn" class="primary" type="button">بحث ذكي ✦</button>
-        </div>
-        <p id="smartSearchNote" class="muted-note">اكتب وصف العرض العايزو، والمساعد بفتش ليك بين العروض المنشورة.</p>
-      </section>
+      <p id="empty" class="empty" hidden>ما لقينا عروض مطابقة للاختيارات الحالية.</p>
     </section>
   </main>
 
@@ -197,13 +191,7 @@
     <button class="primary" id="installAppBtn" type="button">تثبيت التطبيق</button>
   </section>
 
-  <nav class="app-bottom-nav" aria-label="التنقل الرئيسي">
-    <button type="button" data-app-nav="home"><span>⌂</span><small>الرئيسية</small></button>
-    <button type="button" data-app-nav="search"><span>⌕</span><small>بحث</small></button>
-    <button type="button" data-app-nav="filters"><span>☷</span><small>تصفية</small></button>
-  </nav>
-
-  <footer id="marketFooter" class="market-footer"><img class="footer-logo" src="/1796034860007.jpg" alt="" width="28" height="28"><strong>الملهلب</strong> · سوق العروض السوداني <span>© <span id="yearNow"></span></span></footer>
+  <footer id="marketFooter" class="market-footer"><img class="footer-logo" src="/1796034860007.jpg" alt="" width="28" height="28"><strong>الملهلب</strong><span>© <span id="yearNow"></span></span><a href="https://mus3b-co.github.io/" target="_blank" rel="noopener">Developed by Mus3p co</a></footer>
   <div id="toast" class="toast" role="status" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
