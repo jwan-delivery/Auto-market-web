@@ -3,6 +3,7 @@
   "use strict";
 
   const $ = id => document.getElementById(id);
+  const icon = name => '<svg class="ui-icon" aria-hidden="true"><use href="#i-' + name + '" /></svg>';
   const cfg = window.SUPABASE_CONFIG || {};
   const ready = Boolean(cfg.url && cfg.anonKey && window.supabase);
   const ADMIN_ROUTE = /^\/admin\/?$/.test(window.location.pathname);
@@ -103,12 +104,12 @@
       const displayText = String(item.description || "").trim() || [item.model,item.year].filter(Boolean).join(" ");
       const adminActions = adminMode()
         ? '<div class="listing-admin-actions"><span class="listing-status status-' + escapeHtml(item.status) + '">' + escapeHtml(statusLabel(item.status)) + '</span>' +
-          '<button type="button" data-action="edit" data-id="' + escapeHtml(item.id) + '">تعديل</button>' +
-          '<button type="button" data-action="contact" data-id="' + escapeHtml(item.id) + '">بيانات المالك</button>' +
-          (item.status === "published" ? '<button type="button" data-action="hide" data-id="' + escapeHtml(item.id) + '">إخفاء</button><button type="button" data-action="sold" data-id="' + escapeHtml(item.id) + '">تم البيع</button>' :
-          item.status === "draft" || item.status === "hidden" ? '<button type="button" data-action="publish" data-id="' + escapeHtml(item.id) + '">نشر</button>' :
+          '<button type="button" data-action="edit" data-id="' + escapeHtml(item.id) + '">' + icon("edit") + 'تعديل</button>' +
+          '<button type="button" data-action="contact" data-id="' + escapeHtml(item.id) + '">' + icon("user") + 'بيانات المالك</button>' +
+          (item.status === "published" ? '<button type="button" data-action="hide" data-id="' + escapeHtml(item.id) + '">' + icon("eye-off") + 'إخفاء</button><button type="button" data-action="sold" data-id="' + escapeHtml(item.id) + '">' + icon("check") + 'تم البيع</button>' :
+          item.status === "draft" || item.status === "hidden" ? '<button type="button" data-action="publish" data-id="' + escapeHtml(item.id) + '">' + icon("send") + 'نشر</button>' :
           '<button type="button" data-action="hide" data-id="' + escapeHtml(item.id) + '">إخفاء</button>') +
-          '<button type="button" data-action="delete" data-id="' + escapeHtml(item.id) + '">حذف</button></div>' : "";
+          '<button type="button" data-action="delete" data-id="' + escapeHtml(item.id) + '">' + icon("trash") + 'حذف</button></div>' : "";
       return '<article class="listing-card" id="listing-' + escapeHtml(item.id) + '">' + gallery +
         '<div class="listing-card-body"><div class="listing-description">' + escapeHtml(displayText) + '</div>' +
         adminActions + '</div></article>';
@@ -331,7 +332,7 @@
     dialog = document.createElement("dialog");
     dialog.id = "contactDialog";
     dialog.className = "dialog glass";
-    dialog.innerHTML = '<div class="dialog-top"><div><span class="section-kicker">التواصل مع المالك</span><h2>بيانات التواصل</h2></div><button class="close-btn" type="button" aria-label="إغلاق">×</button></div><div id="contactLinks" class="contact-links"></div>';
+    dialog.innerHTML = '<div class="dialog-top"><div><span class="section-kicker">التواصل مع المالك</span><h2>بيانات التواصل</h2></div><button class="close-btn" type="button" aria-label="إغلاق">' + icon("close") + '</button></div><div id="contactLinks" class="contact-links"></div>';
     dialog.querySelector(".close-btn").addEventListener("click",() => dialog.close());
     document.body.appendChild(dialog);
     return dialog;
@@ -359,8 +360,8 @@
     const message = "السلام عليكم، استفسار عن عرض " + title + " رقم " + item.listing_number + " من الملهلب.";
     links.innerHTML = phones.map((phone,index) =>
       '<div class="contact-number"><strong>' + (index === 0 ? "رقم المالك" : "رقم إضافي " + index) + '</strong>' +
-      '<a class="primary contact-link" href="https://wa.me/' + escapeHtml(phone) + '?text=' + encodeURIComponent(message) + '" target="_blank" rel="noopener">واتساب</a>' +
-      '<a class="quiet-btn contact-link" href="tel:+' + escapeHtml(phone) + '">اتصال</a></div>'
+      '<a class="primary contact-link" href="https://wa.me/' + escapeHtml(phone) + '?text=' + encodeURIComponent(message) + '" target="_blank" rel="noopener">' + icon("whatsapp") + 'واتساب</a>' +
+      '<a class="quiet-btn contact-link" href="tel:+' + escapeHtml(phone) + '">' + icon("phone") + 'اتصال</a></div>'
     ).join("");
   }
 
