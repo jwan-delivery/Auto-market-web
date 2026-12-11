@@ -219,7 +219,6 @@
   }
 
   function updateAuthMode() {
-    const signup = false;
     $("authTitle").textContent = "دخول الإدارة";
     $("authSubmit").textContent = "دخول";
 
