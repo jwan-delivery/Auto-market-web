@@ -65,11 +65,18 @@
     const warning = page.warning
       ? '<section class="service-warning-panel"><strong>⚠️ تنبيه قبل زيادة الأسعار</strong><p>' + page.warning + '</p></section>'
       : '';
+    const serviceLabel = kind === "insurance" ? "تأمين" : "ترخيص";
+    const requestTitle = kind === "insurance" ? "عايز تأمّن شنو؟" : "عايز ترخّص شنو؟";
+    const vehicleOptions = kind === "insurance"
+      ? ["موتر","ركشة","تكتك","ملاكي","أمجاد","تاكسي","دفار","حافلة","أخرى"]
+      : ["موتر","ركشة","تكتك","ملاكي","أمجاد","تاكسي","دفار","حافلة","أخرى"];
+    const requestForm = '<section class="service-detail-panel service-request-panel"><h2>📩 ' + requestTitle + '</h2><p>اختار نوع المركبة وحالتها، وحنفتح ليك واتساب برسالة جاهزة للملهلب.</p><form data-service-request="' + kind + '"><label for="requestVehicle">نوع المركبة</label><select id="requestVehicle" name="vehicle" required><option value="">اختار نوع المركبة</option>' + vehicleOptions.map(v => '<option value="' + v + '">' + v + '</option>').join('') + '</select><label for="requestStatus">حالة المركبة</label><select id="requestStatus" name="status" required><option value="">اختار الحالة</option><option value="وارد">وارد</option><option value="تجديد">تجديد</option></select><button type="submit" class="primary">تم — أرسل الطلب عبر واتساب</button></form></section>';
     const contact = kind === "insurance"
       ? '<section class="service-detail-panel"><h2>الملهلب معاك لحدي ما تكمّل</h2><ul><li>استخراج وتجديد التأمين ومساعدتك في الإجراءات.</li><li>خدمة التأمين عن بُعد عبر واتساب.</li><li>أرخص الأسعار في السوق، وأسعارنا فرقة لأننا عارفين الوضع والظروف — ربنا يصلح حال البلاد والعباد.</li><li>اسألنا عن السعر والإجراء المناسب لمركبتك قبل ما تتحرك.</li></ul><div class="home-safety-actions"><a class="contact-link primary" href="https://wa.me/24964499266" target="_blank" rel="noopener noreferrer">واتساب الملهلب 0964499266</a><a class="contact-link" href="https://chat.whatsapp.com/Jn6tIFizfHKKDwKx1Nxlpf" target="_blank" rel="noopener noreferrer">انضم لقروب الملهلب</a></div></section>'
       : '';
     serviceDetails.innerHTML =
       warning +
+      requestForm +
       '<section class="service-detail-panel"><h2>' + page.heading + '</h2><div class="price-list">' +
       page.rows.map(row =>
         '<div class="price-row"><strong>' + row[0] + '</strong><span class="price-current">' + row[1] + ' <small>جنيه</small></span>' +
@@ -92,6 +99,20 @@
   });
   document.addEventListener("click",event => {
     if (event.target.closest("[data-show-offers]")) showOffers();
+  });
+  document.addEventListener("submit", event => {
+    const form = event.target.closest("[data-service-request]");
+    if (!form) return;
+    event.preventDefault();
+    const vehicle = form.elements.vehicle.value;
+    const status = form.elements.status.value;
+    if (!vehicle || !status) {
+      form.reportValidity();
+      return;
+    }
+    const service = form.dataset.serviceRequest === "insurance" ? "التأمين" : "الترخيص";
+    const message = "السلام عليكم، من طرف الملهلب.\nعايز أستفسر عن خدمة " + service + ".\nنوع المركبة: " + vehicle + ".\nالحالة: " + status + ".\nيرجى إفادتي بالإجراءات والتكلفة.";
+    window.open("https://wa.me/24964499266?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
   });
 
   // Always land on the offers feed.
