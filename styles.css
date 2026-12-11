@@ -260,3 +260,18 @@ body:not(.market-active) #marketPage{display:none!important}
 /* Keep all controls clickable and prevent closed drawers from intercepting taps. */
 button:not(:disabled),a[href],[role="button"]{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.62}
+
+
+/* Final navigation: offers feed first, compact hamburger sections */
+.drawer-nav{display:grid;gap:8px;margin:0 0 12px}
+.drawer-nav button{width:100%;min-height:48px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;font-weight:850;text-align:right;cursor:pointer}
+.drawer-nav button[aria-current="page"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--bg))}
+.drawer-credit{display:block;margin:0 0 22px;color:var(--muted);font-size:12px;font-weight:800;text-decoration:none}
+.drawer-credit:hover,.market-footer a:hover{text-decoration:underline}
+.market-footer{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:20px 12px calc(24px + env(safe-area-inset-bottom));color:var(--muted);font-size:12px}
+.market-footer a{flex-basis:100%;text-align:center;color:var(--muted);font-weight:800;text-decoration:none}
+body.market-active .home-page,body.market-active #homeFooter,body.market-active #serviceInfoPage{display:none!important}
+body.market-active #marketPage{display:block!important}
+body.market-active .search-wrap,body.market-active .app-bottom-nav{display:none!important}
+body.market-active #marketFooter{display:flex!important}
+@media(max-width:650px){body{padding-bottom:0!important}}
