@@ -330,3 +330,18 @@ body.service-active .service-info-page{display:block!important}
 .service-request-panel form[hidden]{display:none!important}
 .service-request-panel form:not([hidden]){display:grid}
 .service-request-panel form select{background:var(--solid);color:var(--text);border-color:var(--line)}
+
+
+/* Fix: service page was hidden by the market-mode !important rule. */
+body.market-active.service-active #serviceInfoPage{
+  display:block!important;
+}
+body.market-active.service-active #marketPage{
+  display:block!important;
+}
+body.market-active.service-active #marketPage .feed{
+  display:none!important;
+}
+body.market-active.service-active #serviceInfoPage[hidden]{
+  display:none!important;
+}
