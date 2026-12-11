@@ -38,6 +38,38 @@
     }
   };
 
+  // Scroll reveal for cards and service panels.
+  const motionObserver = "IntersectionObserver" in window
+    ? new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("motion-visible");
+            motionObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" })
+    : null;
+
+  function watchMotion(root = document) {
+    const selectors = "#listings .listing-card, .feed-title, .service-info-card, .service-detail-panel, .service-warning-panel, .price-row";
+    const nodes = root.querySelectorAll ? root.querySelectorAll(selectors) : [];
+    nodes.forEach(node => {
+      if (node.classList.contains("motion-ready") || node.closest("[hidden]")) return;
+      node.classList.add("motion-ready");
+      if (motionObserver) motionObserver.observe(node);
+      else node.classList.add("motion-visible");
+    });
+  }
+
+  watchMotion();
+  if ("MutationObserver" in window) {
+    const motionMutations = new MutationObserver(() => watchMotion());
+    const marketRoot = document.getElementById("marketPage");
+    const serviceRoot = document.getElementById("serviceInfoPage");
+    if (marketRoot) motionMutations.observe(marketRoot, { childList: true, subtree: true });
+    if (serviceRoot) motionMutations.observe(serviceRoot, { childList: true, subtree: true });
+  }
+
   function activateMenu(kind) {
     document.querySelectorAll("[data-menu-page]").forEach(button => {
       button.classList.toggle("is-active", button.dataset.menuPage === kind);
@@ -53,6 +85,7 @@
     document.body.classList.add("market-active");
     activateMenu("offers");
     window.scrollTo({ top: 0, behavior: "smooth" });
+    watchMotion();
   }
 
   function buildRequestForm(kind) {
@@ -126,6 +159,7 @@
     serviceDetails.hidden = false;
     activateMenu(kind);
     window.scrollTo({ top: 0, behavior: "smooth" });
+    watchMotion();
   }
 
   document.querySelectorAll("[data-menu-page]").forEach(button => {
