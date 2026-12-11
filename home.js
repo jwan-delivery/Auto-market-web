@@ -105,7 +105,7 @@
       ? [["جديد", "تأمين جديد"], ["تمديد", "تمديد تأمين"]]
       : [["وارد", "ترخيص وارد"], ["تجديد", "تجديد ترخيص"]];
     return '<section class="service-detail-panel service-request-panel">' +
-      '<button type="button" class="primary service-request-toggle" aria-expanded="false" aria-controls="serviceRequestForm">' +
+      '<button type="button" class="primary service-request-toggle" aria-expanded="false" aria-controls="serviceRequestForm">' + icon("send") + ' ' +
       icon("send") + ' ' + requestTitle + '</button>' +
       '<p>اضغط الزر، اختار نوع المركبة وحالتها، وبعدها اضغط «تم» لإرسال طلبك للملهلب عبر واتساب.</p>' +
       '<form id="serviceRequestForm" data-service-request="' + kind + '" hidden>' +
@@ -131,10 +131,10 @@
     serviceMessage.textContent = page.message;
 
     const warning = page.warning
-      ? '<section class="service-warning-panel"><strong>⚠️ تنبيه قبل زيادة الأسعار</strong><p>' + page.warning + '</p></section>'
+      ? '<section class="service-warning-panel"><strong>' + icon("clock") + ' تنبيه قبل زيادة الأسعار</strong><p>' + page.warning + '</p></section>'
       : "";
     const contact = kind === "insurance"
-      ? '<section class="service-detail-panel"><h2>مزايا التأمين مع الملهلب</h2><ul>' +
+      ? '<section class="service-detail-panel"><h2>' + icon("shield") + ' مزايا التأمين مع الملهلب</h2><ul class="service-benefit-list">' +
         '<li><span class="benefit-icon">' + icon("camera") + '</span><span>ما ضروري تجينا المكتب؛ أرسل لينا صورة شهادة البحث (الإستيكر) عبر واتساب ونبدأ نتابع ليك الإجراءات.</span></li>' +
         '<li><span class="benefit-icon">' + icon("image") + '</span><span>حتى لو شهادة البحث ضاعت، أرسل لينا الصورة المتوفرة عندك ونفيدك بالإجراء المناسب.</span></li>' +
         '<li><span class="benefit-icon">' + icon("file") + '</span><span>بعد إكمال التأمين بنرسل ليك الوثيقة PDF أو صورة واضحة، مختومة وموثقة.</span></li>' +
@@ -145,12 +145,12 @@
         '<a class="contact-link primary" href="https://wa.me/' + WHATSAPP + '" target="_blank" rel="noopener noreferrer">' + icon("whatsapp") + ' واتساب الملهلب 0964499266</a>' +
         '<a class="contact-link" href="https://chat.whatsapp.com/Jn6tIFizfHKKDwKx1Nxlpf" target="_blank" rel="noopener noreferrer">' + icon("whatsapp") + ' انضم لقروب الملهلب</a>' +
         '</div></section>'
-      : '<section class="service-detail-panel"><h2>ملاحظات الترخيص</h2><ul>' +
+      : '<section class="service-detail-panel"><h2>' + icon("file") + ' ملاحظات الترخيص</h2><ul class="service-benefit-list">' +
         '<li>الرسوم المعروضة تخص ولاية البحر الأحمر فقط.</li>' +
         '<li>الرسوم في الولايات الأخرى قد تختلف؛ أرسل اسم الولاية ونوع المركبة للاستفسار.</li>' +
         '<li>يمكنك اختيار وارد أو تجديد وإرسال طلبك مباشرة عبر واتساب.</li>' +
         '</ul><div class="home-safety-actions">' +
-        '<a class="contact-link primary" href="https://wa.me/' + WHATSAPP + '" target="_blank" rel="noopener noreferrer">واتساب الملهلب 0964499266</a>' +
+        '<a class="contact-link primary" href="https://wa.me/' + WHATSAPP + '" target="_blank" rel="noopener noreferrer">' + icon("whatsapp") + ' واتساب الملهلب 0964499266</a>' +
         '</div></section>';
 
     serviceDetails.innerHTML =
