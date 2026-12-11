@@ -54,6 +54,8 @@
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v10H2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3"/></symbol>
     <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6zM18 12h.01"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="m6 17 4-8h4l4 8m-8-8 4 8H9m4-11h3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
     <symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 2 15 4l4-.2.2 4L22 11l-2 3 .2 4-4 .2-2.2 3-3-2-4 .2-.2-4L4 13l2-3-.2-4 4-.2L12 2Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
   </svg>
   <header class="topbar simple-topbar">
@@ -69,14 +71,14 @@
   <button id="menuBackdrop" class="menu-backdrop" type="button" aria-label="إغلاق القائمة" tabindex="-1"></button>
 
   <main id="serviceInfoPage" class="service-info-page" hidden>
-    <button type="button" class="back-home-btn" data-go-home>← الرئيسية</button>
+    <button type="button" class="back-home-btn" data-go-home><svg class="ui-icon"><use href="#i-back"/></svg> الرئيسية</button>
     <section class="service-info-card">
       <img src="/1796034860007.jpg" alt="" width="64" height="64">
       <span class="home-eyebrow">خدمات الملهلب</span>
       <h1 id="servicePageTitle"></h1>
       <p id="servicePageMessage"></p>
       <div id="servicePageDetails" class="service-page-details" hidden></div>
-      <button type="button" class="primary" data-go-home>العودة للرئيسية</button>
+      <button type="button" class="primary" data-go-home><svg class="ui-icon"><use href="#i-back"/></svg> العودة للرئيسية</button>
     </section>
   </main>
 
