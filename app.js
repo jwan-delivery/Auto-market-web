@@ -109,11 +109,9 @@
           item.status === "draft" || item.status === "hidden" ? '<button type="button" data-action="publish" data-id="' + escapeHtml(item.id) + '">نشر</button>' :
           '<button type="button" data-action="hide" data-id="' + escapeHtml(item.id) + '">إخفاء</button>') +
           '<button type="button" data-action="delete" data-id="' + escapeHtml(item.id) + '">حذف</button></div>' : "";
-      const publicActions = item.status === "published"
-        ? '<div class="listing-actions"><button class="primary" type="button" data-action="choose" data-id="' + escapeHtml(item.id) + '">استفسار عن العرض</button></div>' : "";
       return '<article class="listing-card" id="listing-' + escapeHtml(item.id) + '">' + gallery +
         '<div class="listing-card-body"><div class="listing-description">' + escapeHtml(displayText) + '</div>' +
-        publicActions + adminActions + '</div></article>';
+        adminActions + '</div></article>';
     }).join("");
   }
 
