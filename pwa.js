@@ -91,9 +91,6 @@
         }, 80);
       } else if (target === "filters") {
         navigation?.openFilters();
-      } else if (target === "account") {
-        window.location.assign("/admin");
-        return;
       }
 
       button.setAttribute("aria-current", "page");
