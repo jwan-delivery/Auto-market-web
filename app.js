@@ -433,12 +433,30 @@
   function setMenuOpen(open) {
     const isOpen = Boolean(open);
     document.body.classList.toggle("menu-open", isOpen);
+    const panel = $("sidePanel");
+    if (panel) {
+      // Keep the drawer position in sync even if another stylesheet or stale
+      // mobile layout rule overrides the body class selector.
+      panel.style.transform = isOpen ? "translateX(0)" : "translateX(110%)";
+      panel.setAttribute("aria-hidden", isOpen ? "false" : "true");
+    }
+    const backdrop = $("menuBackdrop");
+    if (backdrop) backdrop.setAttribute("aria-hidden", isOpen ? "false" : "true");
     const toggle = $("menuToggle");
     if (toggle) {
       toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
       toggle.setAttribute("aria-label", isOpen ? "إغلاق القائمة" : "فتح القائمة");
     }
   }
+
+  // Close on the initial touch/pointer event in capture phase. This avoids
+  // losing the close action to mobile click delays or nested event handlers.
+  document.addEventListener("pointerdown", event => {
+    const target = event.target;
+    if (target && target.closest && (target.closest("#closeMenu") || target.closest("#menuBackdrop"))) {
+      setMenuOpen(false);
+    }
+  }, true);
 
   // Delegate drawer controls so they keep working after page/UI updates.
   document.addEventListener("click", event => {
