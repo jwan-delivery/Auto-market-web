@@ -374,14 +374,19 @@
       return;
     }
     const row = Array.isArray(data) ? data[0] : data;
-    const phone = normalizePhone(row && row.owner_phone);
-    if (!phone) {
+    const phones = [row && row.owner_phone].concat(row && Array.isArray(row.additional_phones) ? row.additional_phones : [])
+      .map(normalizePhone).filter(Boolean);
+    if (!phones.length) {
       links.textContent = "لا توجد بيانات تواصل لهذا العرض.";
       return;
     }
     const title = [item.brand,item.model,item.year].filter(Boolean).join(" ") || categoryName(item.category);
     const message = "السلام عليكم، استفسار عن عرض " + title + " رقم " + item.listing_number + " من الملهلب.";
-    links.innerHTML = '<a class="primary contact-link" href="https://wa.me/' + escapeHtml(phone) + '?text=' + encodeURIComponent(message) + '" target="_blank" rel="noopener">واتساب المالك</a><a class="quiet-btn contact-link" href="tel:+' + escapeHtml(phone) + '">اتصال هاتفي</a>';
+    links.innerHTML = phones.map((phone,index) =>
+      '<div class="contact-number"><strong>' + (index === 0 ? "رقم المالك" : "رقم إضافي " + index) + '</strong>' +
+      '<a class="primary contact-link" href="https://wa.me/' + escapeHtml(phone) + '?text=' + encodeURIComponent(message) + '" target="_blank" rel="noopener">واتساب</a>' +
+      '<a class="quiet-btn contact-link" href="tel:+' + escapeHtml(phone) + '">اتصال</a></div>'
+    ).join("");
   }
 
   async function smartSearch() {
