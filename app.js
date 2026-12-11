@@ -525,7 +525,6 @@
     if (localStorage.getItem("almalhalab-theme") === "dark") document.documentElement.dataset.theme = "dark";
   } catch (_) {}
 
-  $("yearNow").textContent = new Date().getFullYear();
   if (!db) {
     status("تعذر تهيئة Supabase. راجع إعداد الاتصال.");
     render();
