@@ -495,3 +495,91 @@ h3{line-height:1.5}
   .market-footer,.home-footer,.drawer-credit{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Dark-mode contrast audit: keep every label readable on dark surfaces. */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101214;
+  --surface:#1b1e22;
+  --solid:#24282d;
+  --text:#f5f7fa;
+  --muted:#c0c6ce;
+  --line:#414852;
+  --accent:#f0f0f0;
+  --accent-ink:#17191c;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] body:not(.market-active),
+:root[data-theme="dark"] .service-info-page,
+:root[data-theme="dark"] #marketPage,
+:root[data-theme="dark"] .service-info-card,
+:root[data-theme="dark"] .service-detail-panel,
+:root[data-theme="dark"] .service-warning-panel,
+:root[data-theme="dark"] .admin-panel,
+:root[data-theme="dark"] .smart-search{
+  background-color:var(--bg);
+  color:var(--text);
+}
+:root[data-theme="dark"] :where(h1,h2,h3,h4,h5,h6,p,li,label,strong,b,small,span,div,section,article,summary,legend,dt,dd){
+  border-color:var(--line);
+}
+:root[data-theme="dark"] :where(.service-info-card,.service-detail-panel,.service-warning-panel,.listing-card,.price-row,.admin-panel,.smart-search,.dialog,.side-panel,.service-request-panel){
+  background-color:var(--solid);
+  color:var(--text);
+  border-color:var(--line);
+}
+:root[data-theme="dark"] :where(.service-info-card p,.service-detail-panel p,.service-warning-panel p,.muted-note,.listing-place,.listing-card-top small,.listing-meta span,.listing-description,.price-old,.dialog-hint,.service-request-panel>p,.filters label,.form-grid label,.auth-fields label,.about-mini p){
+  color:var(--muted)!important;
+}
+:root[data-theme="dark"] :where(.service-info-card h1,.service-info-card h2,.service-detail-panel h2,.service-detail-panel li,.service-request-panel form label,.price-row>strong,.price-current,.listing-card-body h3,.listing-card-body,.drawer-heading strong,.drawer-nav-item,.home-welcome-copy h1,.service-card-copy strong){
+  color:var(--text);
+}
+:root[data-theme="dark"] :where(a:not(.primary),.video-link,.market-footer a,.home-footer a,.drawer-credit){
+  color:#d7e5ff;
+}
+:root[data-theme="dark"] :where(input,select,textarea,.search-wrap,.filters input,.filters select,.form-grid input,.form-grid select,.form-grid textarea,.auth-fields input,.service-request-panel form select){
+  background-color:#171a1e;
+  color:var(--text);
+  border-color:var(--line);
+}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder{color:#aeb6c0;opacity:1}
+:root[data-theme="dark"] :where(button:not(.primary),.icon-btn,.menu-toggle,.drawer-close,.quiet-btn,.listing-actions button,.listing-admin-actions button){
+  background-color:#2b3036;
+  color:var(--text);
+  border-color:var(--line);
+}
+:root[data-theme="dark"] :where(.drawer-nav-item.is-active,.primary,.service-request-toggle,.listing-actions .primary){
+  background:#f0f0f0;
+  color:#151719;
+  border-color:#f0f0f0;
+}
+:root[data-theme="dark"] :where(.notice,.count-chip,.listing-meta span,.listing-status,.status-hidden,.photo-placeholder,.listing-gallery,.listing-placeholder){
+  background-color:#2b3036;
+  color:#e3e8ee;
+  border-color:var(--line);
+}
+:root[data-theme="dark"] .status-published{background:#153d2b;color:#a8f0c7}
+:root[data-theme="dark"] .status-draft{background:#493b13;color:#ffe39a}
+:root[data-theme="dark"] .status-sold{background:#492326;color:#ffc0c5}
+:root[data-theme="dark"] .home-welcome-copy h1 span,
+:root[data-theme="dark"] .service-arrow{color:#f3d36a}
+:root[data-theme="dark"] .service-card,
+:root[data-theme="dark"] .service-card-disabled{
+  background:#24282d;
+  color:var(--text);
+  border-color:var(--line);
+}
+:root[data-theme="dark"] .service-card-copy small,
+:root[data-theme="dark"] .home-eyebrow{color:var(--muted)}
+:root[data-theme="dark"] .service-icon{background:#36322a;color:#ffe39a}
+:root[data-theme="dark"] .coming-soon{background:#3b4047;color:#e4e8ed}
+:root[data-theme="dark"] .home-footer,
+:root[data-theme="dark"] .market-footer{color:var(--muted);border-color:var(--line)}
+:root[data-theme="dark"] .home-footer strong{color:var(--text)}
+:root[data-theme="dark"] .service-request-panel form select option{background:#171a1e;color:var(--text)}
+:root[data-theme="dark"] .contact-link:not(.primary){color:#d7e5ff}
+:root[data-theme="dark"] .contact-number,
+:root[data-theme="dark"] .image-preview span{border-color:var(--line);color:var(--text)}
