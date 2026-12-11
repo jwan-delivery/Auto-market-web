@@ -108,7 +108,7 @@
           '<button type="button" data-action="contact" data-id="' + escapeHtml(item.id) + '">' + icon("user") + 'بيانات المالك</button>' +
           (item.status === "published" ? '<button type="button" data-action="hide" data-id="' + escapeHtml(item.id) + '">' + icon("eye-off") + 'إخفاء</button><button type="button" data-action="sold" data-id="' + escapeHtml(item.id) + '">' + icon("check") + 'تم البيع</button>' :
           item.status === "draft" || item.status === "hidden" ? '<button type="button" data-action="publish" data-id="' + escapeHtml(item.id) + '">' + icon("send") + 'نشر</button>' :
-          '<button type="button" data-action="hide" data-id="' + escapeHtml(item.id) + '">إخفاء</button>') +
+          '<button type="button" data-action="hide" data-id="' + escapeHtml(item.id) + '">' + icon("eye-off") + 'إخفاء</button>') +
           '<button type="button" data-action="delete" data-id="' + escapeHtml(item.id) + '">' + icon("trash") + 'حذف</button></div>' : "";
       return '<article class="listing-card" id="listing-' + escapeHtml(item.id) + '">' + gallery +
         '<div class="listing-card-body"><div class="listing-description">' + escapeHtml(displayText) + '</div>' +
@@ -503,10 +503,11 @@
     const next = current === "dark" ? "" : "dark";
     if (next) document.documentElement.dataset.theme = next;
     else delete document.documentElement.dataset.theme;
+    $("themeBtn").innerHTML = icon(next ? "sun" : "moon");
     try { localStorage.setItem("almalhalab-theme",next); } catch (_) {}
   });
   try {
-    if (localStorage.getItem("almalhalab-theme") === "dark") document.documentElement.dataset.theme = "dark";
+    if (localStorage.getItem("almalhalab-theme") === "dark") { document.documentElement.dataset.theme = "dark"; $("themeBtn").innerHTML = icon("sun"); }
   } catch (_) {}
 
   if (!db) {
