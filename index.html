@@ -62,20 +62,7 @@
         <button type="button" data-menu-page="licensing" class="drawer-nav-item"><span>📄</span> أسعار الترخيص</button>
       </nav>
       <a class="drawer-credit" href="https://mis3pco.github.io/mus3b-co/" target="_blank" rel="noopener noreferrer">develop by Mus3p co</a>
-      <div class="section-kicker">اختيار العروض</div>
-      <h2>اختار من القوائم</h2>
-      <form id="filters" class="filters">
-        <label>نوع العرض
-          <select id="filterCategory"><option value="">كل الأنواع</option></select>
-        </label>
-        <label>المدينة أو الولاية
-          <select id="filterState"><option value="">كل المناطق</option></select>
-        </label>
-        <div class="filter-actions">
-          <button class="primary" type="submit">عرض النتائج</button>
-          <button class="quiet-btn" type="reset">مسح</button>
-        </div>
-      </form>
+
     </aside>
 
     <section class="feed">
@@ -84,10 +71,18 @@
         <p class="muted-note">أي عرض جديد يُحفظ كمسودة. راجع البيانات والصور ثم انشره بنفسك.</p>
       </section>
 
+      <section class="smart-search glass" aria-label="البحث الذكي">
+        <span class="section-kicker">بحث ذكي</span><h2>فتّش بالوصف البتتذكرو</h2>
+        <form id="smartSearchForm" class="smart-search-row">
+          <input id="smartSearchInput" type="search" maxlength="700" placeholder="مثلاً: داير دايون سيقان موديل 2021..." autocomplete="off">
+          <button class="primary" id="smartSearchButton" type="submit">ابحث بجيميني</button>
+          <button class="quiet-btn" id="smartSearchReset" type="button">الكل</button>
+        </form><p id="smartSearchMessage" class="muted-note" aria-live="polite"></p>
+      </section>
       <div class="feed-title"><div><span class="section-kicker">المعروض حالياً</span><h2>أحدث العروض</h2></div><span id="count" class="count-chip">0 عرض</span></div>
       <div id="statusNote" class="notice" role="status">جاري الاتصال بقاعدة البيانات...</div>
       <section id="listings" aria-live="polite"></section>
-      <p id="empty" class="empty" hidden>ما لقينا عروض مطابقة للاختيارات الحالية.</p>
+      <p id="empty" class="empty" hidden>ما لقينا عروض مطابقة لوصف البحث.</p>
     </section>
   </main>
 
@@ -108,24 +103,13 @@
       <div class="dialog-top"><div><span class="section-kicker">إدارة الإعلان</span><h2 id="listingFormTitle">إضافة عرض جديد</h2></div><button type="button" class="close-btn" id="closeListingDialog" aria-label="إغلاق">×</button></div>
       <input type="hidden" name="id" id="listingId">
       <div class="form-grid">
-        <label>نوع العرض *<select name="category" required><option value="">اختر النوع</option><option value="cars">سيارة</option><option value="motorcycles">موتر</option><option value="rickshaws">ركشة / تكتك</option><option value="phones">هاتف</option><option value="other">أخرى</option></select></label>
-        <label>النوع أو الفئة<input name="vehicle_type" placeholder="مثلاً: سيدان، هوجن، سامسونج"></label>
-        <label>الموديل<input name="model" placeholder="اسم الموديل"></label>
-        <label>سنة الصنع<input name="year" type="number" min="1900" max="2100" placeholder="2022"></label>
-        <label>المدينة<input name="city" placeholder="بورتسودان"></label>
-        <label>الولاية<input name="state" placeholder="البحر الأحمر"></label>
-        <label>الحالة<input name="condition" placeholder="نظيف، مستعمل، أخو الجديد..."></label>
-        <label>اللون<input name="color" placeholder="أبيض"></label>
-        <label>القير<input name="transmission" placeholder="عادي / أوتوماتيك"></label>
-        <label>الوقود<input name="fuel" placeholder="بنزين / ديزل / كهرباء"></label>
-        <label>المستند<input name="document_type" placeholder="شهادة بحث / وارد"></label>
-        <label>حالة الترخيص<input name="license_state" placeholder="ساري حتى ..."></label>
-        <label class="full-field">رقم واتساب / هاتف المالك *<input name="owner_phone" type="tel" required placeholder="249... أو 09..."></label><label class="full-field">أرقام إضافية (افصل بينها بفاصلة)<input name="additional_phones" type="text" placeholder="رقم إضافي، رقم إضافي"></label>
-        <label class="full-field">وصف الإعلان *<textarea name="description" rows="4" required placeholder="اكتب تفاصيل العرض كما وصلت من المالك..."></textarea></label>
-        <label class="full-field">صور العرض (اختيار عدة صور)<input id="imageFiles" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif"></label>
+        <input type="hidden" name="category" value="other">
+        <label class="full-field">نص العرض كما سيظهر للناس *<textarea name="description" rows="9" required placeholder="انسخ العرض واكتبه هنا بنفس طريقة منشور فيسبوك..."></textarea></label>
+        <label class="full-field">رقم واتساب / هاتف المالك (خاص بالإدارة) *<input name="owner_phone" type="tel" required placeholder="09..."></label>
+        <label class="full-field">صور العرض (اختياري)<input id="imageFiles" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif"></label>
         <div id="imagePreview" class="image-preview full-field"></div>
         <label class="full-field">رابط فيديو اختياري<input name="video_url" type="url" placeholder="https://..."></label>
-        <label class="full-field">ملاحظات داخلية (لا تظهر للناس)<textarea name="internal_notes" rows="2" placeholder="ملاحظات فريق الملهلب..."></textarea></label>
+        <label class="full-field">ملاحظات داخلية (اختياري)<textarea name="internal_notes" rows="2" placeholder="ملاحظات داخلية لا تظهر للناس"></textarea></label>
       </div>
       <div class="form-actions"><button class="primary" type="submit">حفظ كمسودة</button><button class="quiet-btn" type="button" id="cancelListing">إلغاء</button></div>
       <p class="dialog-hint">رقم المالك والملاحظات الداخلية محفوظة في جدول خاص ولا تظهر في الإعلان العام. النشر يتم يدوياً من لوحة الإدارة.</p>
