@@ -1,7 +1,6 @@
-// Public browser configuration for The Almalhalab site.
-// This file is intentionally committed. A Supabase publishable/anon key is public by design;
-// database safety must come from Row Level Security, never from hiding this value.
+// Public browser configuration for Almalhalab.
+// The publishable key is designed for browser use; database access is protected by RLS.
 window.SUPABASE_CONFIG = {
-  url: "https://khgufiaxxitapbhxydaf.supabase.co",
-  anonKey: "sb_publishable_MUn_QZZalVcYaP-OLbMrnQ__ld-meKM"
+  url: "https://abzimlfpjypnwtodeigc.supabase.co",
+  anonKey: "sb_publishable_HB2JQLH6ESEugIgGgjtwLQ_Flkv2umj"
 };
