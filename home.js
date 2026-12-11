@@ -105,8 +105,7 @@
       ? [["جديد", "تأمين جديد"], ["تمديد", "تمديد تأمين"]]
       : [["وارد", "ترخيص وارد"], ["تجديد", "تجديد ترخيص"]];
     return '<section class="service-detail-panel service-request-panel">' +
-      '<button type="button" class="primary service-request-toggle" aria-expanded="false" aria-controls="serviceRequestForm">' + icon("send") + ' ' +
-      icon("send") + ' ' + requestTitle + '</button>' +
+      '<button type="button" class="primary service-request-toggle" aria-expanded="false" aria-controls="serviceRequestForm">' + icon("send") + ' ' + requestTitle + '</button>' +
       '<p>اضغط الزر، اختار نوع المركبة وحالتها، وبعدها اضغط «تم» لإرسال طلبك للملهلب عبر واتساب.</p>' +
       '<form id="serviceRequestForm" data-service-request="' + kind + '" hidden>' +
       '<label for="requestVehicle">نوع المركبة</label>' +
